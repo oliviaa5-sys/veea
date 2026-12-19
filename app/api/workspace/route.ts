@@ -21,7 +21,9 @@ async function portal(req:Request,email:string){
 }
 import {locations} from "../../../db/schema"
 import {or} from "drizzle-orm"
-import {env} from "cloudflare:workers"
+// R2 object storage (env.BUCKET) is a Cloudflare binding, unavailable on Vercel.
+// import {env} from "cloudflare:workers"
+const env: { BUCKET?: R2Bucket } = {}
 import {available,codes,tracks} from "../../countries"
 import {type State,today,uid} from "../../data"
 async function region(owner:string,email:string){
