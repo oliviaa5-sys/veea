@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import ModeLink from "./ModeLink";
 import { LogoMark } from "./Logo";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const close = () => setOpen(false);
+  useEffect(()=>{if(location.hash.startsWith("#workspace/contributor"))location.replace("/contributor")},[]);
 
   // While the mobile menu is open: Escape or a tap outside it closes it.
   useEffect(() => {
@@ -27,7 +27,7 @@ export default function Nav() {
   return (
     <header className="nav" ref={header}>
       <div className="wrap navinner">
-        <a className="logo" href="#home" aria-label="VEEA home">
+        <a className="logo" href="/" aria-label="VEEA home">
           <LogoMark />
           VEEA<span style={{ color: "#6650e1" }}>.</span>
         </a>
@@ -41,13 +41,12 @@ export default function Nav() {
           {open ? "×" : "☰"}
         </button>
         <nav id="navlinks" className={open ? "navlinks open" : "navlinks"} aria-label="Main navigation">
-          <a href="#services" onClick={close}>Solutions</a>
-          <a href="#approach" onClick={close}>Our approach</a>
-          <a href="#talent" onClick={close}>Join our network</a>
-          <ModeLink className="btn btn-dark" mode="client" onClick={close}>
-            Talk to us <span aria-hidden="true">↗</span>
-          </ModeLink>
+          <a href="/opportunities" onClick={close}>Opportunities</a>
+          <a href="/#talent" onClick={close}>How it works</a>
+          <a href="/faq" onClick={close}>Contributor FAQ</a>
+          <a href="/#services" onClick={close}>For businesses</a>
         </nav>
+        <a className="btn btn-dark sign" href="/contributor">Contributor sign in</a>
       </div>
     </header>
   );

@@ -1,8 +1,8 @@
+import FAQ from "@/components/FAQ"
 import type { ReactNode } from "react";
 import Nav from "@/components/Nav";
 import HeroVisual from "@/components/HeroVisual";
-import Contact from "@/components/Contact";
-import ModeLink from "@/components/ModeLink";
+
 import Year from "@/components/Year";
 import { LogoMark } from "@/components/Logo";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -101,11 +101,11 @@ function Eyebrow({ children }: { children: ReactNode }) {
   );
 }
 
-const Arrow = () => <span aria-hidden="true">↗</span>;
+
 
 export default function Home() {
   return (
-    <>
+    <div className="corporate">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
@@ -116,12 +116,11 @@ export default function Home() {
         <section className="hero" id="home">
           <div className="wrap hero-inner">
             <div>
-              <Eyebrow>Human-powered AI data services</Eyebrow>
-              <h1>Better AI begins with <span>better human intelligence.</span></h1>
-              <p>VEEA brings human judgment, domain knowledge and structured quality review to the data that shapes intelligent systems.</p>
+              <Eyebrow>AI evaluation opportunities</Eyebrow>
+              <h1>Help build better AI with <span>your expertise.</span></h1>
+              <p>Review AI responses, evaluate images and video, or put your language and subject knowledge to work on remote projects.</p>
               <div className="actions">
-                <ModeLink className="btn btn-light" mode="client">Discuss a project <Arrow /></ModeLink>
-                <a className="btn btn-outline" href="#services">Explore our solutions</a>
+                <a className="btn btn-light" href="/opportunities">Browse opportunities</a>
               </div>
             </div>
             <HeroVisual />
@@ -137,6 +136,8 @@ export default function Home() {
           </div>
         </div>
 
+        <section className="section" id="talent"><div className="wrap talent"><div><Eyebrow>How it works</Eyebrow><h2>From your profile to your first project</h2><p>Start with a contributor workspace. You can apply from the United States or Canada and follow each application from screening to assignment.</p></div><div className="talent-panel"><h3>Getting started</h3>{["Confirm your country and create a profile","Upload your résumé and verify your identity","Choose generalist, expert or language assessments","Apply and request an interview"].map(t=><div className="talent-row" key={t}><span className="tick">✓</span>{t}</div>)}</div></div></section>
+        <div className="faq-bg"><FAQ/></div>
         <section className="section" id="services">
           <div className="wrap">
             <div className="section-head">
@@ -182,36 +183,17 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="pilot">
+        <section className="pilot" id="pilot">
           <div className="wrap pilot-inner">
             <div>
               <Eyebrow>Start with a pilot</Eyebrow>
               <h2>Prove the quality before you scale.</h2>
               <p>Begin with a defined evaluation or annotation project. Agree on scope, acceptance criteria and delivery milestones before committing to a larger engagement.</p>
             </div>
-            <ModeLink className="btn btn-light" mode="client">Plan a pilot <Arrow /></ModeLink>
+            <a className="btn btn-light" href="/contact">Plan a pilot</a>
           </div>
         </section>
 
-        <section className="section" id="talent">
-          <div className="wrap talent">
-            <div>
-              <Eyebrow>For contributors</Eyebrow>
-              <h2>Human expertise has a place in the future of AI.</h2>
-              <p>We&apos;re building a network of thoughtful evaluators, annotators and subject-matter specialists. Register your interest in future project opportunities as VEEA develops.</p>
-              <ModeLink className="btn btn-dark" mode="talent">Express interest <Arrow /></ModeLink>
-            </div>
-            <div className="talent-panel">
-              <h3>What we aim to build</h3>
-              {talentAims.map((aim) => (
-                <div className="talent-row" key={aim}><span className="tick">✓</span> {aim}</div>
-              ))}
-              <p style={{ fontSize: ".78rem", margin: "16px 0 0" }}>Interest does not guarantee a project or employment.</p>
-            </div>
-          </div>
-        </section>
-
-        <Contact />
       </main>
 
       <footer className="footer">
@@ -225,10 +207,11 @@ export default function Home() {
               <p>Human intelligence for better AI.</p>
             </div>
             <div className="footer-links">
-              <a href="#services">Solutions</a>
-              <a href="#approach">Our approach</a>
+              <a href="#services">For businesses</a>
+              <a href="/faq">Contributor FAQ</a>
               <a href="#talent">Talent network</a>
-              <ModeLink mode="client">Contact</ModeLink>
+              <a href="#approach">Our approach</a>
+              <a href="/contact">Get in touch</a>
             </div>
           </div>
           <div className="footer-bottom">
@@ -237,6 +220,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }
