@@ -1,7 +1,6 @@
 import FAQ from "@/components/FAQ"
 import type { ReactNode } from "react";
 import Nav from "@/components/Nav";
-import HeroVisual from "@/components/HeroVisual";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import SectionIndicator from "@/components/SectionIndicator";
 
@@ -119,14 +118,12 @@ export default function Home() {
         <section className="hero" id="home">
           <div className="wrap hero-inner">
             <div>
-              <Eyebrow>AI evaluation opportunities</Eyebrow>
               <h1>Help build better AI with <span>your expertise.</span></h1>
               <p>Review AI responses, evaluate images and video, or put your language and subject knowledge to work on remote projects.</p>
               <div className="actions">
                 <a className="btn btn-light" href="/opportunities">Browse opportunities</a>
               </div>
             </div>
-            <HeroVisual />
           </div>
         </section>
 
