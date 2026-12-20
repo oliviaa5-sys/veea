@@ -2,6 +2,8 @@ import FAQ from "@/components/FAQ"
 import type { ReactNode } from "react";
 import Nav from "@/components/Nav";
 import HeroVisual from "@/components/HeroVisual";
+import AnnouncementBanner from "@/components/AnnouncementBanner";
+import SectionIndicator from "@/components/SectionIndicator";
 
 import Year from "@/components/Year";
 import { LogoMark } from "@/components/Logo";
@@ -84,7 +86,6 @@ const jsonLd = {
   ],
 };
 
-const ribbon = ["Human judgment", "Multimodal data", "Expert reasoning", "Quality assurance"];
 
 const talentAims = [
   "Clear guidelines and project expectations",
@@ -111,7 +112,9 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <a className="skip" href="#main">Skip to content</a>
+      <AnnouncementBanner />
       <Nav />
+      <SectionIndicator />
       <main id="main">
         <section className="hero" id="home">
           <div className="wrap hero-inner">
@@ -127,17 +130,9 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="ribbon">
-          <div className="wrap ribbon-inner">
-            <span className="ribbon-label">Built around</span>
-            {ribbon.map((item) => (
-              <span className="ribbon-item" key={item}><span className="dot"></span>{item}</span>
-            ))}
-          </div>
-        </div>
 
         <section className="section" id="talent"><div className="wrap talent"><div><Eyebrow>How it works</Eyebrow><h2>From your profile to your first project</h2><p>Start with a contributor workspace. You can apply from the United States or Canada and follow each application from screening to assignment.</p></div><div className="talent-panel"><h3>Getting started</h3>{["Confirm your country and create a profile","Upload your résumé and verify your identity","Choose generalist, expert or language assessments","Apply and request an interview"].map(t=><div className="talent-row" key={t}><span className="tick">✓</span>{t}</div>)}</div></div></section>
-        <div className="faq-bg"><FAQ/></div>
+        <div className="faq-bg" id="faq"><FAQ/></div>
         <section className="section" id="services">
           <div className="wrap">
             <div className="section-head">

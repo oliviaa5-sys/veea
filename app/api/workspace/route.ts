@@ -1,4 +1,6 @@
-import { getChatGPTUser } from "../../chatgpt-auth";
+// ChatGPT auth removed (feature dropped); on Vercel there is no session, so this
+// always returns null and the client falls back to its preview sign-in.
+const getChatGPTUser = async (): Promise<{userId:string;displayName:string;email:string}|null> => null;
 import { getDb } from "../../../db";
 import { workspaces,requests } from "../../../db/schema";
 import { eq, and, desc } from "drizzle-orm";

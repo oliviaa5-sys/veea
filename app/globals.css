@@ -146,3 +146,36 @@
 .job-board article{align-items:flex-start;flex-direction:column}
 .job-board article .btn{width:100%}
 }
+
+
+/* ===== Vercel port: Geist font + base.org-inspired header & announcement banner ===== */
+html,body,.corporate{font-family:var(--font-geist-sans),Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+/* Compact header with center-justified nav links (desktop) */
+@media(min-width:701px){
+ .corporate .navinner{min-height:56px;gap:24px}
+ .corporate .navlinks{flex:1;justify-content:center;gap:34px}
+}
+.corporate .logo{font-size:1.55rem}
+.corporate .navlinks{font-size:.9rem;font-weight:500}
+.corporate .navlinks>a:not(.btn){color:var(--ink);opacity:.82}
+.corporate .navlinks>a:not(.btn):hover{opacity:1;color:var(--accent)}
+.corporate .btn.sign{border-radius:999px;padding:8px 17px;font-size:.86rem;font-weight:600}
+
+/* base.org-style announcement banner */
+.corporate .announce{position:relative;z-index:30;display:flex;align-items:center;justify-content:center;height:40px;padding:0 44px;background:rgba(247,247,242,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:.86rem;overflow:hidden}
+.corporate .announce-inner{display:inline-flex;align-items:center;gap:14px;line-height:1;white-space:nowrap;letter-spacing:.02em}
+.corporate .announce-static{font-weight:800;color:#6650e1}
+.corporate .announce-rotator{display:inline-grid;text-align:left;overflow:hidden}
+.corporate .announce-phrase{grid-area:1/1;font-weight:800;color:var(--ink);white-space:nowrap;opacity:0;transform:translateY(55%);transition:opacity .6s ease,transform .6s ease}
+.corporate .announce-phrase.active{opacity:1;transform:translateY(0)}
+@keyframes announce-in{from{opacity:0;transform:translateY(90%)}to{opacity:1;transform:translateY(0)}}
+.corporate .announce-close{position:absolute;top:0;right:6px;height:40px;width:40px;display:grid;place-items:center;background:none;border:0;color:var(--muted);border-radius:999px;transition:color .15s}
+.corporate .announce-close:hover{color:var(--ink)}
+
+/* banner separator (base.org-style thin divider) + section indicator bar */
+.corporate .announce-sep{display:inline-block;width:1px;height:14px;background:rgba(21,24,46,.3);border-radius:1px}
+.corporate .section-bar{position:fixed;top:56px;left:0;right:0;z-index:19;display:flex;align-items:center;justify-content:center;height:0;overflow:hidden;opacity:0;background:rgba(238,235,252,.72);border-bottom:1px solid rgba(102,80,225,.16);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);color:var(--ink);font-size:.76rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:height .35s ease,opacity .3s ease;pointer-events:none}
+.corporate .section-bar.show{height:34px;opacity:1}
+.corporate .section-bar-label{display:inline-block;animation:announce-in .45s cubic-bezier(.22,.61,.36,1)}
+@media(max-width:700px){.corporate .section-bar{top:66px}}
