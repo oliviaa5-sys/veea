@@ -2,16 +2,18 @@
 
 import { useEffect, useState } from "react";
 
-// "Built around" stays static; these cycle with a smooth crossfade.
+// "Built around" stays static; these cycle: one lifts out, then the next rises in.
 const PHRASES = ["Human judgment", "Multimodal data", "Expert reasoning"];
-const INTERVAL_MS = 2500;
+const INTERVAL_MS = 4200;
 
 export default function AnnouncementBanner() {
   const [dismissed, setDismissed] = useState(false);
-  const [i, setI] = useState(0);
+  const [tick, setTick] = useState(0);
+  const i = tick % PHRASES.length;
+  const prev = tick > 0 ? (tick - 1) % PHRASES.length : -1;
 
   useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % PHRASES.length), INTERVAL_MS);
+    const t = setInterval(() => setTick((n) => n + 1), INTERVAL_MS);
     return () => clearInterval(t);
   }, []);
 
@@ -27,7 +29,7 @@ export default function AnnouncementBanner() {
         <span className="announce-rotator">
           {PHRASES.map((p, idx) => (
             <span
-              className={"announce-phrase" + (idx === i ? " active" : "")}
+              className={"announce-phrase" + (idx === i ? " active" : idx === prev ? " leaving" : "")}
               key={p}
               aria-hidden={idx !== i}
             >

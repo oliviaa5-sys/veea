@@ -166,9 +166,11 @@ html,body,.corporate{font-family:var(--font-geist-sans),Inter,ui-sans-serif,syst
 .corporate .announce{position:relative;z-index:30;display:flex;align-items:center;justify-content:center;height:40px;padding:0 44px;background:rgba(247,247,242,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:.86rem;overflow:hidden}
 .corporate .announce-inner{display:inline-flex;align-items:center;gap:14px;line-height:1;white-space:nowrap;letter-spacing:.02em}
 .corporate .announce-static{font-weight:800;color:#6650e1}
-.corporate .announce-rotator{display:inline-grid;text-align:left;overflow:hidden}
-.corporate .announce-phrase{grid-area:1/1;font-weight:800;color:var(--ink);white-space:nowrap;opacity:0;transform:translateY(55%);transition:opacity .6s ease,transform .6s ease}
-.corporate .announce-phrase.active{opacity:1;transform:translateY(0)}
+.corporate .announce-rotator{display:inline-grid;text-align:left}
+/* waiting phrases sit below, hidden; the old one leaves upward before the next arrives */
+.corporate .announce-phrase{grid-area:1/1;font-weight:800;color:var(--ink);white-space:nowrap;opacity:0;transform:translateY(8px);will-change:transform,opacity}
+.corporate .announce-phrase.leaving{transform:translateY(-8px);transition:opacity .4s ease-in-out,transform .4s ease-in}
+.corporate .announce-phrase.active{opacity:1;transform:none;transition:opacity .6s ease-in-out .3s,transform .7s cubic-bezier(.22,.8,.36,1) .3s}
 @keyframes announce-in{from{opacity:0;transform:translateY(90%)}to{opacity:1;transform:translateY(0)}}
 .corporate .announce-close{position:absolute;top:0;right:6px;height:40px;width:40px;display:grid;place-items:center;background:none;border:0;color:var(--muted);border-radius:999px;transition:color .15s}
 .corporate .announce-close:hover{color:var(--ink)}
@@ -179,3 +181,15 @@ html,body,.corporate{font-family:var(--font-geist-sans),Inter,ui-sans-serif,syst
 .corporate .section-bar.show{height:34px;opacity:1}
 .corporate .section-bar-label{display:inline-block;animation:announce-in .45s cubic-bezier(.22,.61,.36,1)}
 @media(max-width:700px){.corporate .section-bar{top:66px}}
+
+/* VEEA hero redaction (see components/VeeaReveal.tsx). The wider phrase sizes the
+   box, so nothing reflows and the left edge stays fixed; only the bar moves. */
+.corporate .veea-reveal{position:relative;display:inline-block;white-space:nowrap;color:var(--violet)}
+.corporate .veea-reveal .vr-word{position:absolute;left:0;top:0}
+.corporate .veea-reveal .vr-bar{position:absolute;left:-.04em;right:-.04em;top:.06em;bottom:-.04em;background:currentColor;visibility:hidden;pointer-events:none}
+.corporate .veea-reveal:not([data-shown=rest]) .vr-word,.corporate .veea-reveal:not([data-shown=open]) .vr-phrase{opacity:0}
+
+/* remove hover lift/expand on cards everywhere */
+.corporate .service:hover{transform:none}
+.job-card:hover,.project-card:hover{transform:none}
+article:hover{transform:none}
