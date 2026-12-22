@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Nav from "@/components/Nav";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import SectionIndicator from "@/components/SectionIndicator";
+import VeeaReveal from "@/components/VeeaReveal";
 
 import Year from "@/components/Year";
 import { LogoMark } from "@/components/Logo";
@@ -118,7 +119,7 @@ export default function Home() {
         <section className="hero" id="home">
           <div className="wrap hero-inner">
             <div>
-              <h1>Help build better AI with <span>your expertise.</span></h1>
+              <h1>Help build better AI with <VeeaReveal /></h1>
               <p>Review AI responses, evaluate images and video, or put your language and subject knowledge to work on remote projects.</p>
               <div className="actions">
                 <a className="btn btn-light" href="/opportunities">Browse opportunities</a>
@@ -199,10 +200,6 @@ export default function Home() {
               <p>Human intelligence for better AI.</p>
             </div>
             <div className="footer-links">
-              <a href="#services">For businesses</a>
-              <a href="/faq">Contributor FAQ</a>
-              <a href="#talent">Talent network</a>
-              <a href="#approach">Our approach</a>
               <a href="/contact">Get in touch</a>
             </div>
           </div>
