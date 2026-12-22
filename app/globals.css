@@ -182,10 +182,6 @@ html,body,.corporate{font-family:var(--font-geist-sans),Inter,ui-sans-serif,syst
 .corporate .section-bar-label{display:inline-block;animation:announce-in .45s cubic-bezier(.22,.61,.36,1)}
 @media(max-width:700px){.corporate .section-bar{top:66px}}
 
-/* hero without the side visual */
-.corporate .hero-inner{grid-template-columns:1fr;min-height:580px}
-.corporate .hero-inner>div{max-width:780px}
-
 /* VEEA hero redaction (see components/VeeaReveal.tsx). The wider phrase sizes the
    box, so nothing reflows and the left edge stays fixed; only the bar moves. */
 .corporate .veea-reveal{position:relative;display:inline-block;white-space:nowrap;color:var(--violet)}

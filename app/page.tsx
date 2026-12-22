@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import SectionIndicator from "@/components/SectionIndicator";
 import VeeaReveal from "@/components/VeeaReveal";
+import HeroVisual from "@/components/HeroVisual";
 
 import Year from "@/components/Year";
 import { LogoMark } from "@/components/Logo";
@@ -125,6 +126,7 @@ export default function Home() {
                 <a className="btn btn-light" href="/opportunities">Browse opportunities</a>
               </div>
             </div>
+            <HeroVisual />
           </div>
         </section>
 
