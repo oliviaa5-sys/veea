@@ -11,7 +11,7 @@ export default function RequestForm(){
   try{
    id.current ||= crypto.randomUUID()
    const r=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...values,id:id.current})})
-   if(!r.ok){setError(r.status===400?"Please check each field and enter a valid work email.":"We couldn’t save your request. Your details are still here. Please try again.");return}
+   if(!r.ok){setError(r.status===400?"Please check each field and enter a valid email address.":"We couldn’t save your request. Your details are still here. Please try again.");return}
    setDone(true)
   }catch{setError("We couldn’t confirm receipt. Check your connection and try again.")}
   finally{setBusy(false)}
@@ -20,12 +20,12 @@ export default function RequestForm(){
  return <form onSubmit={submit} className="form-card">
   <div className="form-row">
    <label className="field">Full name<input required name="name" autoComplete="name" maxLength={150}/></label>
-   <label className="field">Work email<input required name="email" type="email" autoComplete="email" maxLength={254}/></label>
+   <label className="field">Email<input required name="email" type="email" autoComplete="email" maxLength={254}/></label>
   </div>
   <label className="field">Company or organization<input required name="company" autoComplete="organization" maxLength={180}/></label>
   <label className="field">What do you need help with?<select required name="service" defaultValue="">
     <option value="" disabled>Select a service</option>
-    {["LLM evaluation & feedback","Multimodal annotation","Expert & scientific reasoning","Factuality & verification","Speech & audio evaluation","Quality assurance & auditing","Multiple services or other"].map(x=><option key={x}>{x}</option>)}
+    {["LLM evaluation & feedback","Multimodal annotation","Expert & scientific reasoning","Factuality & verification","Speech & audio evaluation","Quality assurance & auditing","Other","Multiple services"].map(x=><option key={x}>{x}</option>)}
   </select></label>
   <label className="field">Project details<textarea rows={5} name="requirements" required maxLength={4000} placeholder="Describe your goals, data types, volume and timeline."/></label>
   <p className="helper">Please leave out confidential data and personal information about others.</p>
