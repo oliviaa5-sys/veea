@@ -1,133 +1,168 @@
-# vinext-starter
+# VEEA
 
-A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.
+VEEA is an AI data services company: people review AI answers, label data and check quality for teams that build models. This repository holds the public website, the contributor workspace and a small operations (admin) area.
 
-## Prerequisites
+**Current state:** the interface is complete enough to click through. There is no authentication and no database connected, so nothing is stored. See [What is real and what is a placeholder](#what-is-real-and-what-is-a-placeholder).
 
-- Node.js `>=22.13.0`
-- Portable: Windows, macOS, or Linux; no Bash required
-- Managed Linux: managed Linux runtime with Bash, `flock`, `curl`, `sha256sum`, and GNU `timeout`
-- Git and `tar` (including Windows `tar.exe`) are required for publishing; portable publication does not require Bash
+## Quick start
 
-## Sites Lifecycle
-
-The Sites initializer copies the shared starter and selects managed-linux only when `SITES_MANAGED_LINUX_CONTAINER=1`; otherwise it selects portable. It saves the selection only in ignored `.sites-runtime/execution-profile.json`. Both profiles copy/configure first, then use the plugin's separate `install-dependencies.mjs` step to measure installation independently. Edit source under `app/` and follow the Sites skill for installation, preview, builds, and publishing.
-
-Run `node <plugin-root>/scripts/configure-execution-profile.mjs` only when the profile is unknown for the current checkout and environment. Profile changes do not alter tracked source or require reinstalling otherwise-valid dependencies; restart an existing preview to use the new selection. Do not commit or upload `.sites-runtime/`.
-
-This starter does not use `wrangler.jsonc`.
-
-Publish archives outside the source checkout or under its ignored `outputs/` directory. Local `.env*`, `.dev.vars*`, TypeScript build state, and tool runtime directories are ignored; keep the hosting manifest, migrations, and authored scripts in source control.
-
-`install:ci` runs `npm ci` once against the shared lockfile, disables parent-workspace discovery, and includes required dev/optional dependencies despite production/omit settings. Sharp defaults to prebuilt binaries unless explicitly configured otherwise. Do not overlap installers.
-
-- **Portable:** Preserve host HOME, npm cache, registry, proxy, temporary paths, retry/concurrency settings, and lifecycle-script policy. Use `--prefer-offline --no-audit --no-fund`.
-- **Managed Linux:** Use the existing project-local HOME/cache/tmp setup and Linux install lock, tarball preflight, and timeout. Restore the image-seeded npm cache only when its lockfile hash matches; retain network fallback. Builds keep their existing timeout. These helpers are not invoked by the portable profile.
-
-`scripts/sites-env.mjs` preserves the caller's HOME, npm cache, proxy, XDG, and temporary-directory configuration while defaulting Wrangler and Miniflare state to the checkout. If npm reports an unwritable cache, select a writable path with `npm_config_cache` for that install. The `dev` and `start` scripts also keep Wrangler logs inside the checkout. Generated `.sites-runtime/` and `.wrangler/` directories are disposable and ignored by Git.
-
-On portable, `npm run dev` uses `vinext dev` with HMR, starting at port 5173. Vinext records the running server in ignored `.vinext/` state, rejects an ordinary duplicate launch, and recovers stale state after a stopped process; exactly simultaneous starts can race. Pass `--port <port>` or `--hostname <host>` after `npm run dev --` when needed; keep portable previews on loopback.
-
-For managed Linux browser QA, follow the Sites skill's managed preview reference. The daemon runs the project's Vite dev script with `--host 0.0.0.0 --port 4173 --strictPort`; use the CLI's returned URL. The ignored local profile survives the daemon's cleared environment.
-
-The portable profile simulates ChatGPT sign-in only for loopback development requests. Visit `/signin-with-chatgpt?return_to=/` to sign in as `local_seedy` (`seedy@sites.test`, display name `Seedy`) and `/signout-with-chatgpt?return_to=/` to sign out. The development cookie preserves that identity across server restarts. Mock auth is disabled in the managed-linux profile and is not included in production builds; hosted authentication remains dispatch-owned.
-
-The Worker uses `vinext/server/fetch-handler`, including Vinext's config-aware image handling. After building, `npm start` runs that Worker locally through Wrangler on `127.0.0.1`, sharing `.wrangler/state` with dev preview and local D1 migrations; it does not deploy the site or simulate sign-in. Use the URL printed by the server. Pass `npm start -- --port <port>` to select a different built-preview port.
-
-Local previews use Miniflare's placeholder `Request.cf` metadata without a network lookup. Set `CLOUDFLARE_CF_FETCH_ENABLED=true` to opt into fetching preview metadata; this setting does not change hosted request metadata.
-
-Local tool usage metrics are disabled by default. Set `WRANGLER_SEND_METRICS=true` to opt in.
-
-## Included Shape
-
-- edit site code under `app/`
-- `app/chatgpt-auth.ts` provides optional dispatch-owned ChatGPT sign-in helpers
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `worker/index.ts` is the production Worker entrypoint and preserves request-scoped connector bindings
-- `scripts/vite/` contains the maintained Vite integrations and the vendored Sites plugin license
-- `scripts/connector-preview/` contains the local connector preview Worker and session helpers
-- the remaining `scripts/` files select execution profiles and run installation, development, and builds; the plugin's helpers orchestrate the Sites lifecycle
-- `dist/` contains generated deployment output; `.vinext/`, `.wrangler/`, and `.sites-runtime/` contain ignored local tool state
-- `db/index.ts` reads the D1 binding from the Cloudflare Worker environment
-- `db/schema.ts` starts intentionally empty
-- `@cloudflare/workers-types` provides Worker types; `cloudflare-env.d.ts` declares optional `DB`/`BUCKET` bindings—update these declarations if binding names change
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
-
-## Workspace Auth Headers
-
-Signed-in visitors receive both `oai-authenticated-user-id` and `oai-authenticated-user-email`. Private Sites require every visitor to sign in; public Sites may also have anonymous visitors, for whom neither header is present.
-
-The user ID is stable for the same user on the same Site and different across Sites. Use it as the durable user key; use email and name for display or contact purposes.
-
-SIWC-authenticated workspace sites may also receive `oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty `name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by `oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const userId = requestHeaders.get("oai-authenticated-user-id");
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
-```
-
-## Optional Dispatch-Owned ChatGPT Sign-In
-
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs optional or required ChatGPT sign-in:
-
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use the returned `userId` as the stable user key for user-owned records; do not use email as a durable identifier.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send anonymous visitors through Sign in with ChatGPT.
-- In a Server Component, start sign-in with `<a href={chatGPTSignInPath(returnTo)} target="_top">`. The auth helper module is server-only; do not import it into a Client Component.
-- Do not use `fetch`, XHR, a client-side router, or a framework link that can prefetch the sign-in route. SIWC must start as a top-level navigation.
-- Never request the AuthAPI authorization endpoint directly. The dispatch-owned `/signin-with-chatgpt` route must start the SIWC flow.
-- Use `chatGPTSignOutPath(returnTo)` for browser sign-out links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because they depend on per-request identity headers.
-
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the OAuth cookies, and identity header injection. Do not implement app routes for those reserved paths. Routes that do not import and call the helper remain anonymous-compatible.
-
-SIWC establishes identity only; it does not prove workspace membership. Use the Sites hosting platform's access policy controls for workspace-wide restrictions, or enforce explicit server-side membership or allowlist checks.
-
-Use SIWC for account pages, user-specific dashboards, saved records, and write actions tied to the current ChatGPT user. Leave public content anonymous.
-
-## Local D1 migrations
-
-For a D1-backed local preview, generate SQL with `npm run db:generate`. Build once through the Sites skill's build entrypoint (or `npm run build` for standalone use) to generate `dist/server/wrangler.json`, rebuilding if bindings change. From the project root, apply each pending migration in order:
+Needs Node.js 22.13 or newer.
 
 ```sh
-node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_example.sql
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run start    # serve the production build
+npm run lint
 ```
 
-Replace the filename with the pending migration and `DB` with your D1 binding name if different. Use `.wrangler/state`, not `.wrangler/state/v3`; Wrangler adds the versioned directories. Do not replay migrations already applied locally. This updates only the preview database; publishing applies production migrations separately.
+The site deploys to Vercel as a standard Next.js app. No special build settings are needed.
 
-## Diagnostic Commands
+| Variable | Needed | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Yes, in production | Public address used in structured data. Without it, `lib/site.ts` falls back to an old preview address. |
 
-- `npm run install:ci`: perform the one locked dependency install
-- `npm run dev`: start the Vite/Vinext development server
-- `npm run build`: build the deployable Sites artifact
-- `npm run start`: preview the built Worker locally with D1/R2 support
-- `npm run db:generate`: generate Drizzle migrations after schema changes
+## Stack
 
-When using the Sites plugin, follow its skill instructions for installation, builds, and publishing. These npm commands remain available for standalone use.
+- Next.js 16 (App Router), React 19, TypeScript
+- Plain CSS. There is no component library and no utility framework in use
+- `lucide-react` for icons, `geist` for fonts, `zod` for request validation
+- Drizzle ORM for the database schema and migrations (SQLite dialect, not connected)
 
-The portable build runs Vinext directly without a host `timeout` command. The managed-linux build uses `scripts/build-verified.sh` and its existing `SITES_BUILD_TIMEOUT` setting.
+`next.config.ts` sets `typescript.ignoreBuildErrors`, so the build does not fail on type errors. Run `npx tsc --noEmit` yourself. The only expected errors are in `app/api`, because `getDb()` is a stub that never returns.
 
-## Learn More
+## Pages
 
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+| Route | What it is | Main files |
+| --- | --- | --- |
+| `/` | Home page | `app/page.tsx` |
+| `/opportunities` | Public list of open roles | `app/opportunities/` |
+| `/company`, `/security`, `/blogs`, `/faq` | Content pages | `app/<name>/page.tsx`, `lib/faq.ts` |
+| `/contact` | Project request form for businesses | `app/contact/` |
+| `/terms`, `/privacy` | Legal pages. Drafts that need legal review | `lib/legal.ts`, `components/LegalPage.tsx` |
+| `/contributor`, `/contributor/signup` | Sign-in, sign-up and the contributor workspace | `app/workspace.tsx`, `app/contributor/` |
+| `/operations` | Admin area | `app/workspace.tsx` |
+| `/client` | Redirects to `/contact` | `app/client/page.tsx` |
+
+## How the workspace fits together
+
+`app/workspace.tsx` loads the user's data, shows the sign-in card, and owns two functions that everything else uses:
+
+- `save(change, message)` applies a change to the whole state and sends it to the server.
+- `act(action, body, track, token)` handles steps the server must control: uploads, assessments and interview requests.
+
+It then hands over to one of two interfaces:
+
+- **Contributor:** `app/contributor/portal.tsx` (sidebar, Home, Opportunities, Contract, Earnings) and `app/contributor/profile.tsx` (Profile). Styles are in `portal.css`, with every class prefixed `pt-`.
+- **Admin:** the render functions inside `app/workspace.tsx`.
+
+Pages inside the workspace use the URL hash: `#Home/Offers`, `#Opportunities/p1`, `#Contract/<id>`, `#Earnings`, `#Profile/skills`.
+
+**To add or change a profile field**, edit two places: the `TABS` list in `app/contributor/profile.tsx`, which draws the form and the setup checklist, and `profileFields` in `app/data.ts`, which decides what may be saved.
+
+### Styling
+
+- Global styles and the type scale are in `app/globals.css`. Marketing pages sit inside `.corporate`.
+- Three fonts, set in `app/layout.tsx`: serif for headlines (`--serif`), sans for reading and controls (`--sans`), mono for small labels and figures (`--mono`).
+- `app/square.css` holds the square, outlined look. Remove its import in `app/layout.tsx` to return to rounded corners, or change `--curve` (0 is square, 1 is the original rounding). Write new corners as `calc(8px*var(--curve,1))` so they follow it.
+- Keep weights light. Size, typeface and colour carry the hierarchy; 500 is the heaviest weight outside the logo.
+
+## What is real and what is a placeholder
+
+| Area | Today |
+| --- | --- |
+| Email sign-in | Placeholder. Any text signs you in. Nothing is checked |
+| "Continue with Google" | Inactive |
+| Workspace data | Held in memory and lost on refresh. Starts with example records marked "Sample" |
+| `/operations` | Opens for anyone in preview, with empty local data. It cannot see any contributor's records |
+| `/api/workspace` | Written, but always returns 401 because there is no session |
+| `/api/contact` | Validates input, then returns 503 because there is no database |
+| `/api/support` | Does not exist. Support chat answers from `lib/faq.ts`, and tickets cannot be submitted |
+| Payments | Records only. No money moves |
+| Identity checks | Manual. An admin pastes a Persona link and confirms the result |
+| Roles, team profiles, rates | Examples |
+
+## Backend guide
+
+### Order of work
+
+1. **Authentication.** Replace the body of `getSessionUser()` in `app/api/workspace/route.ts` so it returns `{ userId, displayName, email }` for a verified session. Then replace the placeholder `signIn` and `signOut` in `app/workspace.tsx`. The card in `app/auth-card.tsx` already collects the email.
+2. **Database.** Make `getDb()` in `db/index.ts` return a Drizzle client. The schema is SQLite, so libSQL works with no changes; Postgres needs `db/schema.ts` ported. Run `npm run db:generate` after schema changes. Migrations are in `drizzle/`.
+3. **File storage.** Resumes and assessment videos use `env.BUCKET` in the workspace route, which is undefined. Swap `put`, `get` and `delete` for your storage service. Keep files private and serve them through the API.
+4. **Support.** Add `app/api/support/route.ts`. `support/server.ts` is a working reference for the logic, limits and tables, written for a different host.
+5. **Shared records.** See the next section before you open sign-ups.
+
+### Must change before real users
+
+- **Each user has one JSON document.** The `workspaces` table stores a whole `State` per user, and an admin only sees their own. Real use needs separate tables for profiles, projects, applications, contracts, submissions and payments, with admins reading across users.
+- **Admin access** is one hard-coded email hash, in `app/api/workspace/route.ts` and again in `support/server.ts`. Replace both with roles stored on the user.
+- **Assessment questions ship to the browser** (`app/countries.ts`). Move them to the server.
+- **Sample projects** come from `seed()` in `app/data.ts`, for both the public list and the workspace. Read them from the database instead.
+- **Sensitive-content choices** (`profile.sensitive`) are only stored. Matching must respect them.
+- **Notification choices** (`profile.notify`) are only stored. No email is sent anywhere.
+- **Account deletion and data export** go through the contact form. The privacy policy promises both.
+
+### Data model
+
+Types are in `app/data.ts`. One `State` holds:
+
+| Key | Contents |
+| --- | --- |
+| `profile` | Contributor details as strings. Multiple choices are joined with `", "`, and languages look like `English (Native), French (Fluent)`. Also `status`, `resume`, `avatar`, and the verification fields below |
+| `projects` | `title`, `type`, `description`, `rate`, `contract`, `hours`, `locations`, `status` |
+| `applications` | One row per contributor and project, from application to finished contract |
+| `assessments` | `track`, `status`, and the answer or video |
+| `submissions` | Completed task evaluations: `choice`, `accuracy`, `reason`, `status`, `feedback` |
+| `payments` | `project`, `amount`, `status`, `note`, `date` |
+| `inquiries` | Business requests entered by an admin |
+
+**Application status:**
+
+```
+Applied ──> Offered ──> Accepted ──> Assigned ──> Completed
+   │            └─────> Declined
+   └──────────────────> Disqualified
+```
+
+The contributor applies and answers offers. An admin does everything else. The workspace shows `Accepted` and `Assigned` as contracts, `Offered` as offers, and `Applied` as applications.
+
+**Profile status:** `Not registered` → `Pending review` → `Approved` or `Needs revision`. A contributor counts as verified only when the status is `Approved` and `personaVerified`, `matches` and `resume` are all set. Changing the legal name, expertise or experience sends the profile back for review (`editProfile` in `app/data.ts`).
+
+### API
+
+**`GET /api/workspace?portal=contributor|admin`** returns `{ identity, country, state, revision, inbox? }`. Add `&file=resume` or `&file=<assessment id>` to download a file. If the user has no supported country yet, `state` is left out.
+
+**`POST /api/workspace?portal=…`** with `{ state, revision }` saves a change. The server compares it with the stored state and accepts exactly one allowed change (`app/permissions.ts`). A stale `revision` returns 409. The response is `{ state, revision, token }`.
+
+**`POST /api/workspace?portal=…&action=…`** runs one controlled step:
+
+| Action | Body | Rules |
+| --- | --- | --- |
+| `location` | `{ code }` | Set once per account. Work is open to US and CA only (`available` in `app/countries.ts`) |
+| `resume` | PDF file | Up to 5 MB. Checked by file signature |
+| `start` | none, with `&track=` | One attempt per track. Returns a token |
+| `answer` | `{ answer }` | Up to 5,000 characters. Needs the token in `X-Attempt` |
+| `video` | WebM or MP4 | Up to 25 MB. Language tracks only. Needs `X-Attempt` |
+| `interview` | `{ id, time }` | Future ISO time, once per application |
+| `review-request` | `{ id, status }` | Admin only. Updates a business request |
+
+**`POST /api/contact`** with `{ id, name, email, company, service, requirements }` returns 204 when saved. `id` is a UUID made in the browser, so a retry does not create a duplicate. `service` is a comma-separated list.
+
+**`POST /api/support`** (to be built) is called by `components/Support.tsx` with one of:
+
+| Request | Response |
+| --- | --- |
+| `{ action: "chat", history }` | `{ ai, answer, escalate }` |
+| `{ action: "ticket", id, summary, details }` | `{ id }` |
+| `{ action: "inbox" }`, admin only | `{ tickets }` |
+
+### Rules worth keeping
+
+- Never trust `state` from the browser. Rebuild each change from the stored record, as `app/permissions.ts` does. This is what stops contributors from changing their own rate, status or verification.
+- Never ask for bank details, passwords or ID documents in forms or chat.
+- Return `Cache-Control: no-store` for anything personal.
+
+## Other files
+
+- `support/`, `SUPPORT.md` and `VEEA-DEVELOPMENT.md` describe an earlier hosting setup. Use them for background; where they disagree with this file, this file is current.
+- `package.json` still lists packages that nothing imports, left over from the original starter.

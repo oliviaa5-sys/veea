@@ -2,113 +2,84 @@
 
 import { useEffect, useRef } from "react";
 
-type Side = "rest" | "open";
-
-// Tuning knobs (ms). Each phase finishes before the next one starts.
-const COVER_MS = 280; // bar sweeps over the current text
-const RESIZE_MS = 420; // solid bar grows / shrinks to the next text's width
-const REVEAL_MS = 520; // bar clears, uncovering the next text
-
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+// Tuning knobs (ms)
+const COVER_OPEN = 620; // bar sweeps over "VEEA" and grows to the phrase in one move
+const REVEAL_OPEN = 560; // bar clears left to right, uncovering the phrase
+const HOLD = 700; // least time the phrase stays readable, even after a brief hover
+const COVER_CLOSE = 520; // bar sweeps back over the phrase
+const REVEAL_CLOSE = 640; // bar shrinks right to left, uncovering "VEEA"
+const EASE = "cubic-bezier(.65,0,.35,1)";
 
 /**
- * Redaction transition: cover the text, resize the solid bar, uncover the other
- * text. Text is only ever swapped while the bar hides it.
+ * Redaction transition between two texts. Every hover plays the whole sequence:
+ * open, hold, close. Leaving early never cuts it short; staying keeps it open.
+ * The bar only animates `transform`, so it runs on the compositor.
  * Trigger: hovering the closest `.hero` (tap on touch screens).
  */
 export default function VeeaReveal({ rest = "VEEA", open = "your expertise" }: { rest?: string; open?: string }) {
   const root = useRef<HTMLSpanElement>(null);
-  const word = useRef<HTMLSpanElement>(null);
-  const phrase = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const el = root.current, w = word.current, p = phrase.current, b = bar.current;
+    const el = root.current, b = bar.current;
     const hero = el?.closest<HTMLElement>(".hero");
-    if (!el || !w || !p || !b || !hero) return;
+    if (!el || !b || !hero) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let shown: Side | null = "rest"; // null = fully redacted, no text showing
-    let target: Side = "rest";
-    let left = 0, right = 0; // edges of the bar, in px
-    let raf = 0;
+    let alive = true, busy = false, hovering = false;
+    let left: (() => void) | null = null; // resolves the "wait until the pointer leaves" step
 
-    const show = (s: Side | null) => { shown = s; el.dataset.shown = s ?? "none"; };
-    // the bar element overhangs the text slightly on both sides
-    const width = (s: Side) => (s === "rest" ? w : p).offsetWidth + (b.offsetWidth - el.offsetWidth);
-    const paint = () => {
-      b.style.visibility = right - left > 0.5 ? "visible" : "hidden";
-      b.style.clipPath = `inset(0 ${b.offsetWidth - right}px 0 ${left}px round .05em)`;
-    };
-    const tween = (l: number, r: number, ms: number, done: () => void) => {
-      const l0 = left, r0 = right, t0 = performance.now();
-      const frame = (now: number) => {
-        const k = Math.min(1, Math.max(0, (now - t0) / ms));
-        left = l0 + (l - l0) * ease(k);
-        right = r0 + (r - r0) * ease(k);
-        paint();
-        if (k < 1) raf = requestAnimationFrame(frame);
-        else done();
-      };
-      raf = requestAnimationFrame(frame);
+    const show = (side: "rest" | "open" | "none") => { el.dataset.shown = side; };
+    const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+    const sweep = async (from: number, to: number, origin: "left" | "right", ms: number) => {
+      if (reduced.matches) return;
+      b.style.transformOrigin = origin;
+      b.style.transform = `scaleX(${to})`; // where it rests once the animation ends
+      await b.animate([{ transform: `scaleX(${from})` }, { transform: `scaleX(${to})` }], { duration: ms, easing: EASE })
+        .finished.catch(() => {});
     };
 
-    // Picks the next phase from the current state, so reversing mid-way
-    // continues from where the bar is instead of jumping.
-    const run = () => {
-      cancelAnimationFrame(raf);
-      if (shown === null) {
-        tween(0, width(target), RESIZE_MS, () => { show(target); run(); });
-        return;
-      }
-      const full = width(shown);
-      const idle = right - left <= 0.5;
-      if (shown === target) {
-        if (idle) return;
-        // phrase clears left to right; "VEEA" clears right to left (A first), as
-        // does a cover that was interrupted before it finished
-        const to = shown === "open" && right >= full - 0.5 ? full : 0;
-        tween(to, to, REVEAL_MS, () => { left = right = 0; paint(); });
-      } else {
-        if (idle) left = right = 0;
-        tween(0, full, COVER_MS, () => { show(null); run(); });
-      }
+    const play = async () => {
+      if (busy) return;
+      busy = true;
+      do {
+        await sweep(0, 1, "left", COVER_OPEN);
+        if (!alive) return;
+        show("open"); // swapped while the bar hides both texts
+        await sweep(1, 0, "right", REVEAL_OPEN);
+        await wait(HOLD);
+        if (alive && hovering) await new Promise<void>((r) => { left = r; });
+        if (!alive) return;
+        await sweep(0, 1, "left", COVER_CLOSE);
+        if (!alive) return;
+        show("rest");
+        await sweep(1, 0, "left", REVEAL_CLOSE);
+      } while (alive && hovering); // pointer came back while it was closing
+      busy = false;
     };
 
-    const go = (next: Side) => {
-      if (next === target) return;
-      target = next;
-      if (reduced.matches) {
-        cancelAnimationFrame(raf);
-        left = right = 0;
-        paint();
-        show(next);
-      } else run();
-    };
-
-    const enter = (e: PointerEvent) => { if (e.pointerType !== "touch") go("open"); };
-    const leave = (e: PointerEvent) => { if (e.pointerType !== "touch") go("rest"); };
-    const tap = (e: MouseEvent) => {
-      if ((e as PointerEvent).pointerType === "touch") go(target === "open" ? "rest" : "open");
-    };
+    const enter = (e: PointerEvent) => { if (e.pointerType !== "touch") { hovering = true; play(); } };
+    const leave = (e: PointerEvent) => { if (e.pointerType !== "touch") { hovering = false; left?.(); left = null; } };
+    const tap = (e: MouseEvent) => { if ((e as PointerEvent).pointerType === "touch") play(); };
     hero.addEventListener("pointerenter", enter);
     hero.addEventListener("pointerleave", leave);
     hero.addEventListener("click", tap);
     return () => {
-      cancelAnimationFrame(raf);
+      alive = false;
+      left?.();
       hero.removeEventListener("pointerenter", enter);
       hero.removeEventListener("pointerleave", leave);
       hero.removeEventListener("click", tap);
-      left = right = 0;
-      paint();
+      b.getAnimations().forEach((a) => a.cancel());
+      b.style.transform = "scaleX(0)";
       show("rest");
     };
   }, [rest, open]);
 
   return (
     <span className="veea-reveal" ref={root} data-shown="rest">
-      <span className="vr-word" ref={word}>{rest}</span>
-      <span className="vr-phrase" ref={phrase} aria-hidden="true">{open}</span>
+      <span className="vr-word">{rest}</span>
+      <span className="vr-phrase" aria-hidden="true">{open}</span>
       <span className="vr-bar" ref={bar} aria-hidden="true" />
     </span>
   );

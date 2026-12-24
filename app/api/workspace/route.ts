@@ -1,6 +1,7 @@
-// ChatGPT auth removed (feature dropped); on Vercel there is no session, so this
-// always returns null and the client falls back to its preview sign-in.
-const getChatGPTUser = async (): Promise<{userId:string;displayName:string;email:string}|null> => null;
+// There is no server session yet, so this returns null and every request gets a 401.
+// Return the signed-in user here to switch the API on. See "Backend guide" in README.md.
+type SessionUser = { userId: string; displayName: string; email: string };
+const getSessionUser = async (): Promise<SessionUser | null> => null;
 import { getDb } from "../../../db";
 import { workspaces,requests } from "../../../db/schema";
 import { eq, and, desc } from "drizzle-orm";
@@ -35,7 +36,7 @@ async function region(owner:string,email:string){
 const deny=()=>response({error:"This action is unavailable for this account."},403)
 const conflict=()=>response({error:"Your workspace has changed. Refresh the page to see the latest status."},409)
 export async function GET(req:Request){
- const user=await getChatGPTUser()
+ const user=await getSessionUser()
  if(!user)return response({},401)
  const role=await portal(req,user.email);if(!role)return deny()
  const country=await region(user.userId,user.email)
@@ -57,7 +58,7 @@ export async function GET(req:Request){
  return response({identity,country,inbox,state:projectView(state,role),revision:row?.revision||0})
 }
 export async function POST(req:Request){
- const user=await getChatGPTUser();if(!user)return response({},401)
+ const user=await getSessionUser();if(!user)return response({},401)
  if(req.headers.get("origin")&&req.headers.get("origin")!==new URL(req.url).origin)return deny()
  const role=await portal(req,user.email);if(!role)return deny()
  const db=getDb(),ownerId=user.userId, url=new URL(req.url), action=url.searchParams.get("action")
@@ -84,7 +85,7 @@ export async function POST(req:Request){
  let state:State|null=structuredClone(prev)
  let token=""
  if(action){
- if(role!=="contributor"||!state.profile.name)return deny()
+ if(role!=="contributor"||!state.profile.name&&action!=="resume")return deny()
  const track=url.searchParams.get("track"),desc=tracks.find(t=>t.name===track)
  const attempt=state.assessments.find(a=>(a.track||"Generalist")===track)
  if(action==="start"&&desc&&!attempt){
@@ -105,7 +106,7 @@ export async function POST(req:Request){
  if(!type||bytes.length>max||bytes.length<100||pdf!==(type==="application/pdf"))return response({error:"Invalid file format or size."},400)
  const key=ownerId+"/"+uid()
  await env.BUCKET!.put(key,bytes,{httpMetadata:{contentType:type}})
- if(pdf){state.profile.resume={key,date:today()};state.profile.status="Pending review";delete state.profile.matches}
+ if(pdf){state.profile.resume={key,date:today()};if(state.profile.name)state.profile.status="Pending review";delete state.profile.matches}
  else if(attempt){attempt.video=key;attempt.status="Under review";delete attempt.token}
  }else if(action==="answer"&&attempt&&attempt.status==="Started"&&attempt.token&&attempt.token===req.headers.get("X-Attempt")&&desc&&desc.group!=="Language"){
  const {answer}=await req.json() as {answer:string}
