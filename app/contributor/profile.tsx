@@ -39,7 +39,7 @@ type Tab = { id: string; label: string; title: string; note: string; groups: Gro
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const LEVELS = ["Native", "Fluent", "Advanced", "Intermediate"];
 
-export const TABS: Tab[] = [
+const TABS: Tab[] = [
   { id: "resume", label: "Resume", title: "Resume and experience", note: "Screeners compare these details with your ID and your assessments.", groups: [
     { title: "Resume", note: "PDF, up to 5 MB.", custom: "resume" },
     { title: "About you", fields: [

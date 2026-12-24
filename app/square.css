@@ -26,7 +26,6 @@ body .pt-preview{border-color:var(--edge)}
 .corporate #services .service+.service,.corporate .steps,.corporate .step,.corporate .talent-row,.faq details,
 .corporate .company-page section+section,.team-section,.legal-head,.legal-end,.board-count,.job-board article{border-color:var(--edge)}
 body .pt :is(.pt-list>*+*,.pt-setup li+li,.pt-group+.pt-group,.pt-tabs,.pt-switch+.pt-switch,.pt-figures>div+div,.pt-card-head+.pt-terms){border-color:var(--edge)}
-.corporate .hv rect{rx:0}
 
 /* no shadows and nothing that lifts */
 body :is(.form-card,.company-nav>div,.pt-savebar,.toast,.modal,.navlinks){box-shadow:none!important}

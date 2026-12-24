@@ -1,12 +1,6 @@
-export type Role = "contributor"|"client"|"admin";
+export type Role = "contributor"|"admin";
 export type Row = {id:string;[key:string]:any};
 export type State = {profile:{[key:string]:any;name:string;email:string;expertise:string;experience:string;status:"Not registered"|"Pending review"|"Approved"|"Needs revision"};inquiries:Row[];projects:Row[];applications:Row[];assessments:Row[];submissions:Row[];payments:Row[]};
-export const services = [
- {icon:"message",name:"LLM evaluation",description:"Evaluate factuality, reasoning, instruction following and human preference with structured rubrics.",tags:["Factuality","RLHF","Preference ranking"]},
- {icon:"layers",name:"Multimodal annotation",description:"Assess visual, audio and video content for accuracy, consistency and relevance.",tags:["Image","Video","Audio"]},
- {icon:"flask",name:"Expert intelligence",description:"Domain-specific reasoning and evaluation with qualified specialists in STEM and beyond.",tags:["Biology","Chemistry","Expert sourcing"]},
- {icon:"shield",name:"Quality assurance",description:"Independent reviews, rubric development and dataset validation for reliable training data.",tags:["Auditing","Quality control"]}
-];
 export const seed = ():State => ({
  profile:{name:"",email:"",expertise:"",experience:"",status:"Not registered"},
  inquiries:[],
@@ -29,7 +23,7 @@ export function quality(apps:Row[]){
 }
 
 /** Everything a contributor can edit on their own profile. Verification results are never in this list. */
-export const profileFields=["name","phone","linkedin","expertise","years","education","experience","languages","dataTypes","tasks","skills","tools","region","city","timezone","authorization","workplace","hours","start","days","window","projectTypes","contractTypes","minRate","sensitive","equipment","notify","urgent"];
+const profileFields=["name","phone","linkedin","expertise","years","education","experience","languages","dataTypes","tasks","skills","tools","region","city","timezone","authorization","workplace","hours","start","days","window","projectTypes","contractTypes","minRate","sensitive","equipment","notify","urgent"];
 /** Applies a contributor's edit. Changing what a screener checked sends the profile back for review. */
 export function editProfile(old:State["profile"],patch:Record<string,any>,email:string):State["profile"]{
  const next:State["profile"]={...old,email};

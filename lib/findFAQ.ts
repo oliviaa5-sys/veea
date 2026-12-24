@@ -10,7 +10,7 @@ const topics = [
   /score|rating|quality|task|assigned/i,
   /guarantee|passing|pay|\brates?\b|salary|compensation|\bearn/i
 ];
-export function findFAQ(query:string) {
+function findFAQ(query:string) {
   const q = query.trim().toLowerCase();
   const exact = faq.find(([question])=>question.toLowerCase()===q);
   if(exact) return exact;
