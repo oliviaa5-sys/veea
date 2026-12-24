@@ -1,12 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
 import { LogoMark } from "./Logo";
 
 export default function Nav({showBusiness=true}:{showBusiness?:boolean}) {
   const [open, setOpen] = useState(false);
+  const path = usePathname();
+  const here = (href: string) => (path === href ? "page" as const : undefined);
   const header = useRef<HTMLElement>(null);
   const company = useRef<HTMLDetailsElement>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Hover only drives the menu on the desktop layout with a mouse; touch and keyboard keep tap/Enter.
+  const canHover = () => matchMedia("(min-width: 941px) and (hover: hover)").matches;
+  const hoverOpen = (e: ReactPointerEvent) => {
+    if (e.pointerType !== "mouse" || !canHover()) return;
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    if (company.current) company.current.open = true;
+  };
+  // short delay so a cursor that slips off the edge for a moment doesn't snap it shut
+  const hoverClose = (e: ReactPointerEvent) => {
+    if (e.pointerType !== "mouse" || !canHover()) return;
+    hoverTimer.current = setTimeout(closeCompany, 140);
+  };
   const closeCompany = () => {
     if (company.current) company.current.open = false;
   };
@@ -54,22 +71,23 @@ export default function Nav({showBusiness=true}:{showBusiness?:boolean}) {
           aria-controls="navlinks"
           onClick={() => open ? close() : setOpen(true)}
         >
-          {open ? "×" : "☰"}
+          {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
         </button>
         <nav id="navlinks" className={open ? "navlinks open" : "navlinks"} aria-label="Main navigation">
-          <a href="/opportunities" onClick={close}>Opportunities</a>
+          <a href="/opportunities" aria-current={here("/opportunities")} onClick={close}>Opportunities</a>
           <a href="/#talent" onClick={close}>How it works</a>
-          <details ref={company} className="company-nav" onBlur={e => {
+          <details ref={company} className="company-nav" onPointerEnter={hoverOpen} onPointerLeave={hoverClose} onBlur={e => {
             if (!e.currentTarget.contains(e.relatedTarget)) closeCompany();
           }}>
-            <summary>Company</summary>
+            {/* a mouse click would toggle it shut while hovering; keyboard clicks (detail 0) still toggle */}
+            <summary onClick={e => { if (e.detail > 0 && canHover()) e.preventDefault(); }} data-current={["/company", "/security", "/blogs"].includes(path) || undefined}>Company</summary>
             <div>
               {[["About us","/company"],["Security","/security"],["Blogs","/blogs"]].map(([label,href]) => (
-                <a key={label} href={href} onClick={close}>{label}</a>
+                <a key={label} href={href} aria-current={here(href)} onClick={close}>{label}</a>
               ))}
             </div>
           </details>
-          <a href="/faq" onClick={close}>Contributor FAQ</a>
+          <a href="/faq" aria-current={here("/faq")} onClick={close}>Contributor FAQ</a>
           {showBusiness&&<a href="/#services" onClick={close}>For businesses</a>}
         </nav>
         <a className="btn btn-dark sign" href="/contributor">Contributor sign in</a>

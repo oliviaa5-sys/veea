@@ -6,8 +6,7 @@ import SectionIndicator from "@/components/SectionIndicator";
 import VeeaReveal from "@/components/VeeaReveal";
 import HeroVisual from "@/components/HeroVisual";
 
-import Year from "@/components/Year";
-import { LogoMark } from "@/components/Logo";
+import Footer from "@/components/Footer";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 type Service = { title: string; body: string; tags: string[]; icon: ReactNode };
@@ -88,17 +87,11 @@ const jsonLd = {
 };
 
 
-const talentAims = [
-  "Clear guidelines and project expectations",
-  "Transparent compensation terms",
-  "Constructive quality feedback",
-  "Respect for contributors and their expertise",
-];
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <div className="eyebrow">
-      <span className="dot"></span> {children}
+      {children}
     </div>
   );
 }
@@ -131,7 +124,7 @@ export default function Home() {
         </section>
 
 
-        <section className="section" id="talent"><div className="wrap talent"><div><Eyebrow>How it works</Eyebrow><h2>From your profile to your first project</h2><p>Start with a contributor workspace. You can apply from the United States or Canada and follow each application from screening to assignment.</p></div><div className="talent-panel"><h3>Getting started</h3>{["Confirm your country and create a profile","Upload your résumé and verify your identity","Choose generalist, expert or language assessments","Apply and request an interview"].map(t=><div className="talent-row" key={t}><span className="tick">✓</span>{t}</div>)}</div></div></section>
+        <section className="section" id="talent"><div className="wrap talent"><div><Eyebrow>How it works</Eyebrow><h2>From your profile to your first project</h2><p className="lead">Start with a contributor workspace. You can apply from the United States or Canada and follow each application from screening to assignment.</p></div><div className="talent-panel"><h3>Getting started</h3>{["Confirm your country and create a profile","Upload your resume and verify your identity","Choose generalist, expert or language assessments","Apply and request an interview"].map((t,i)=><div className="talent-row" key={t}><span className="num">{i+1}</span>{t}</div>)}</div></div></section>
         <div className="faq-bg" id="faq"><FAQ/></div>
         <section className="section" id="services">
           <div className="wrap">
@@ -140,16 +133,18 @@ export default function Home() {
                 <Eyebrow>Our solutions</Eyebrow>
                 <h2>Human data, designed for your model.</h2>
               </div>
-              <p>From training examples to targeted evaluations, we design human-in-the-loop engagements around your model&apos;s specific needs.</p>
+              <p className="lead">From training examples to targeted evaluations, we design human-in-the-loop engagements around your model&apos;s specific needs.</p>
             </div>
             <div className="cards">
               {services.map((s) => (
                 <article className="service" key={s.title}>
                   <div className="service-icon"><svg viewBox="0 0 24 24">{s.icon}</svg></div>
-                  <h3>{s.title}</h3>
-                  <p>{s.body}</p>
-                  <div className="tags">
-                    {s.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
+                  <div className="service-text">
+                    <h3>{s.title}</h3>
+                    <p>{s.body}</p>
+                    <div className="tags">
+                      {s.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
+                    </div>
                   </div>
                 </article>
               ))}
@@ -167,7 +162,7 @@ export default function Home() {
             <div className="steps">
               {steps.map((step, i) => (
                 <article className="step" key={step.title}>
-                  <div className="step-no">{String(i + 1).padStart(2, "0")} /</div>
+                  <div className="step-no">{i + 1}</div>
                   <div>
                     <h3>{step.title}</h3>
                     <p>{step.body}</p>
@@ -191,26 +186,7 @@ export default function Home() {
 
       </main>
 
-      <footer className="footer">
-        <div className="wrap">
-          <div className="footer-top">
-            <div>
-              <a className="logo" href="#home" aria-label="VEEA home">
-                <LogoMark light />
-                VEEA<span style={{ color: "#b9a9ff" }}>.</span>
-              </a>
-              <p>Human intelligence for better AI.</p>
-            </div>
-            <div className="footer-links">
-              <a href="/contact">Get in touch</a>
-            </div>
-          </div>
-          <div className="footer-bottom">
-            <span>© <Year /> VEEA. All rights reserved.</span>
-            <span>AI data services · Human-in-the-loop evaluation</span>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

@@ -3,7 +3,7 @@ import {faq} from "./faq";
 const topics = [
   /where.*apply from|countr|canada|location|region|united states|outside|eligible|eligibility|\busa?\b|india|nigeria|live in|available in/i,
   /appl|opportunit|job|work with|sign in|register|join|start|workspace|project/i,
-  /upload|resume|résumé|\bcv\b|pdf|document|experience/i,
+  /upload|resume|resume|\bcv\b|pdf|document|experience/i,
   /identity|\bid\b|persona|verif|legal name/i,
   /test|retake|attempt|qualif|assess|exam|video|camera|language|retry/i,
   /interview|schedul|time zone|appointment/i,

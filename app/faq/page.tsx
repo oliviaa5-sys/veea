@@ -1,3 +1,5 @@
-import Nav from "@/components/Nav"
 import FAQ from "@/components/FAQ"
-export default function Page(){return <div className="corporate"><Nav/><FAQ all/></div>}
+import Nav from "@/components/Nav"
+import Footer from "@/components/Footer"
+export const metadata={title:"Contributor FAQ | VEEA"}
+export default function Page(){return <div className="corporate"><Nav/><main><FAQ all/></main><Footer/></div>}

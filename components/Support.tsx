@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
-import {MessageCircle,Send,X} from "lucide-react";
+import {MessageCircle,Minimize2,Send} from "lucide-react";
 import {faq} from "@/lib/faq";
 import {fallback} from "@/lib/findFAQ";
 
@@ -27,10 +27,11 @@ export default function Support(){
  const button=useRef<HTMLButtonElement>(null);
  const log=useRef<HTMLDivElement>(null);
  useEffect(()=>{
-   if(open&&!draft&&!busy)input.current?.focus({preventScroll:true});
+   // touch screens skip the focus so the keyboard doesn't cover the chat as it opens
+   if(open&&!draft&&!busy&&matchMedia("(hover: hover)").matches)input.current?.focus({preventScroll:true});
    if(log.current)log.current.scrollTop=log.current.scrollHeight;
  },[open,messages,draft,busy,receipt]);
- function close(){setOpen(false);button.current?.focus()}
+ function close(){setOpen(false);button.current?.focus({preventScroll:true})}
  async function ask(value:string){
    const q=value.trim();
    if(!q||busy)return;
@@ -58,9 +59,12 @@ export default function Support(){
    }catch{setError("Submission could not be confirmed. Your draft is still here. Please try again.")}
    finally{setBusy(false)}
  }
- return <aside className="faq-chat" aria-label="Contributor support" onKeyDown={e=>{if(e.key==="Escape")close()}}>
-   {open&&<div className="chat-window" role="dialog" aria-label="Support">
-     <header><MessageCircle size={22}/><strong>Support</strong><button aria-label="Close support" onClick={close}><X size={21}/></button></header>
+ // One box: closed it is the icon, hovered it shows the label, open it is the chat. The bar at the top is the same button throughout.
+ return <aside className={open?"faq-chat open":"faq-chat"} aria-label="Contributor support" onKeyDown={e=>{if(e.key==="Escape"&&open)close()}}>
+   <button className="chat-bar" ref={button} aria-expanded={open} aria-controls="support-chat" aria-label={open?"Minimize support":"Support"} onClick={()=>open?close():setOpen(true)}>
+     <MessageCircle size={20}/><span>Support</span><Minimize2 size={17}/>
+   </button>
+   <div className="chat-body" id="support-chat" inert={!open}>
      {draft?<form className="ticket-form" onSubmit={submit}>
        <strong>Create a support ticket</strong>
        <small>VEEA support receives your account email and the fields below. Your chat history stays out of the ticket.</small>
@@ -84,14 +88,15 @@ export default function Support(){
            <button className={prompt?"escalate":""} disabled={busy} onClick={ticket}>Create ticket</button>
          </div>
        </div>
-       <small className="support-mode">{mode}</small>
-       <form onSubmit={e=>{e.preventDefault();ask(query)}}>
+       <form className="chat-compose" onSubmit={e=>{e.preventDefault();ask(query)}}>
+        <div>
          <input ref={input} aria-label="Ask support" placeholder="Ask a question…" autoComplete="off" maxLength={600} value={query} onChange={e=>setQuery(e.target.value)}/>
-         <button aria-label="Send question" disabled={busy||!query.trim()}><Send size={18}/></button>
+         <button aria-label="Send question" disabled={busy||!query.trim()}><Send size={17}/></button>
+        </div>
+        <small>{mode}</small>
        </form>
      </>}
-   </div>}
-   <button className="chat-launch" ref={button} aria-expanded={open} onClick={()=>open?close():setOpen(true)}><MessageCircle size={21}/>Support</button>
+   </div>
  </aside>
 }
 

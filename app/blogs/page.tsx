@@ -1,4 +1,5 @@
 import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 export const metadata = {title:"Blogs | VEEA"};
 
 export default function Blogs(){
@@ -7,8 +8,9 @@ export default function Blogs(){
       <Nav />
       <main className="wrap company-page">
         <section className="company-title">
-          <div className="eyebrow">VEEA</div>
+          <div className="eyebrow">Notes from the team</div>
           <h1>Blogs</h1>
+          <p className="lead">Short, practical notes on judging what a good AI answer looks like.</p>
         </section>
         <section>
           <h2>From the team</h2>
@@ -20,6 +22,7 @@ export default function Blogs(){
           </article>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 
 export const metadata = { title: "About us | VEEA" };
 
@@ -19,9 +20,9 @@ export default function Company() {
       <Nav />
       <main className="company-page wrap">
         <section id="mission">
-          <div className="eyebrow"><span className="dot" />Our mission</div>
+          <div className="eyebrow">Our mission</div>
           <h1>Better AI begins with better human intelligence.</h1>
-          <p>Our mission is to bring human judgment into the way AI is trained and tested. We want people who know a subject, speak a language or notice a subtle detail to have a say in what a good answer looks like.</p>
+          <p className="lead">Our mission is to bring human judgment into the way AI is trained and tested. We want people who know a subject, speak a language or notice a subtle detail to have a say in what a good answer looks like.</p>
         </section>
         <section id="about">
           <h2>About VEEA</h2>
@@ -45,6 +46,7 @@ export default function Company() {
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }
