@@ -35,6 +35,8 @@ body :is(.form-card,.company-nav>div,.pt-savebar,.toast,.modal,.navlinks){box-sh
 /* buttons swap their colours on hover */
 body :is(.btn,.button){border:1px solid var(--edge);transition:background .15s,color .15s}
 .corporate .btn-dark:hover,body .button:not(.secondary):hover:not(:disabled){background:#d9f99d;color:#15182e}
+/* header sign-in: light purple on hover, outlined in the button's own resting colour */
+.corporate .btn.sign:hover{background:#b9a9ff;color:var(--night);border-color:var(--night)}
 .corporate .btn-secondary:hover,body .button.secondary:hover:not(:disabled,[aria-disabled=true]){background:var(--edge);color:white}
 .corporate .btn-secondary,body .button.secondary,body .pt .button.secondary{border-color:var(--edge)}
 .corporate :is(.hero,.pilot) .btn-light{border-color:#d9f99d}
