@@ -8,7 +8,7 @@
 /* outlines: panels and controls */
 body :is(.talent-panel,.form-card,.legal-toc,.gate-box,.modal,.panel,.stat,.app-shell .search,
   .pt-setup,.pt-list,.pt-card,.pt-empty,.pt-upload,.pt-status,.pt-figures,.pt-savebar,.pt-locked,.pt-photo .pt-avatar){border:1px solid var(--edge)}
-.corporate #services .cards{border-color:var(--edge)}
+.corporate .service{border-color:var(--edge)}
 .corporate .legal-toc{border-width:0 0 0 1px;padding-left:18px}
 .corporate .team-grid .portrait{border:1px solid var(--edge);border-radius:0}
 body :is(.form-card,.auth-form,.board-controls,.field,.pt-filters,.pt-langs) :is(input:not([type=checkbox],[type=file]),select,textarea){border-color:var(--edge)}
@@ -23,7 +23,7 @@ body .pt-switch input::after{background:white}
 .corporate .nav,.corporate .announce{border-bottom-color:var(--edge)}
 body .pt-preview{border-color:var(--edge)}
 .corporate :is(.section,.faq-bg)+:is(.section,.faq-bg){border-top:1px solid var(--edge)}
-.corporate #services .service+.service,.corporate .steps,.corporate .step,.corporate .talent-row,.faq details,
+.corporate .steps,.corporate .step,.corporate .talent-row,.faq details,
 .corporate .company-page section+section,.team-section,.legal-head,.legal-end,.board-count,.job-board article{border-color:var(--edge)}
 body .pt :is(.pt-list>*+*,.pt-setup li+li,.pt-group+.pt-group,.pt-tabs,.pt-switch+.pt-switch,.pt-figures>div+div,.pt-card-head+.pt-terms){border-color:var(--edge)}
 

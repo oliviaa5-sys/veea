@@ -74,7 +74,7 @@ The hero is in `components/home/`. The footer gradient is on every page; on the 
 | To change | Edit |
 | --- | --- |
 | How visible the hands are at rest and on hover, tilt, zoom, position | The settings block at the top of `home.css` |
-| Colour and glitter of the bar that wipes over the changing word | `--bar` and `--bar-glitter` in `home.css`. Timing is at the top of `components/VeeaReveal.tsx` |
+| Blocks that turn VEEA into "your expertise" | `--blocks` (colour) and `--blocks-glitter` in `home.css`. Speed, block size and stagger are at the top of `components/VeeaReveal.tsx` |
 | The hand images | `public/hero/`. Keep the same shape and a transparent background |
 | Hero background: grain, glitter, speed, colours | The top of `HeroBackground.tsx` |
 | Pilot and footer gradient: sharpness, grain, colours | The top of `components/FooterBackground.tsx` |

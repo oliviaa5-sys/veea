@@ -11,8 +11,8 @@
   --u:clamp(1.05px,.1076vw,1.55px); /* zoom: the last value is the largest the hands get */
   --x:50%;        /* where the fingertips meet, across */
   --y:50%;        /* where the fingertips meet, down */
-  --bar:#101329;  /* colour of the bar that wipes over VEEA / your expertise */
-  --bar-glitter:1; /* the specks on that bar: 0 turns them off */
+  --blocks:#101329; /* colour of the blocks that VEEA / your expertise breaks into */
+  --blocks-glitter:1; /* the specks on those blocks: 0 turns them off, higher is brighter */
 }
 
 .home .hero{display:grid;background:linear-gradient(62deg,#010103 14%,#06070f 34%,#101329 52%,#06070f 66%,#010103 84%);min-height:clamp(540px,calc(88svh - 97px),650px)}
@@ -35,12 +35,6 @@
 .home .hero:is(:hover,:has(:focus-visible)) .fresco-art img{translate:0 0}
 .home .hero:is(:hover,:has(:focus-visible)) .fresco-robot{opacity:var(--left)}
 .home .hero:is(:hover,:has(:focus-visible)) .fresco-human{opacity:var(--right)}
-
-/* the bar that wipes over the changing word: a strip of the background, with its own specks catching the light */
-.home .veea-reveal .vr-bar{background:linear-gradient(62deg,color-mix(in srgb,var(--bar),#000 38%),var(--bar) 38%,var(--bar) 66%,color-mix(in srgb,var(--bar),#000 30%))}
-.home .vr-bar::before,.home .vr-bar::after{content:"";position:absolute;inset:0;opacity:calc(var(--bar-glitter)*.9);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='90' fill='%23d5d9ff'%3E%3Crect x='93.7' y='45.1' width='0.9' height='0.9' opacity='.6'/%3E%3Crect x='15.0' y='53.8' width='1.1' height='1.1' opacity='1'/%3E%3Crect x='112.6' y='41.9' width='1.1' height='1.1' opacity='.6'/%3E%3Crect x='102.8' y='48.1' width='0.8' height='0.8' opacity='.8'/%3E%3Crect x='108.0' y='8.2' width='0.8' height='0.8' opacity='.6'/%3E%3Crect x='33.0' y='69.5' width='0.9' height='0.9' opacity='.6'/%3E%3Crect x='44.7' y='82.9' width='1.1' height='1.1' opacity='.8'/%3E%3Crect x='145.6' y='34.5' width='1.1' height='1.1' opacity='1'/%3E%3Crect x='52.8' y='23.0' width='0.8' height='0.8' opacity='1'/%3E%3Crect x='57.0' y='33.3' width='0.8' height='0.8' opacity='1'/%3E%3Crect x='96.7' y='67.6' width='0.8' height='0.8' opacity='.8'/%3E%3Crect x='31.0' y='34.1' width='0.9' height='0.9' opacity='.5'/%3E%3Crect x='144.5' y='3.8' width='0.9' height='0.9' opacity='.5'/%3E%3Crect x='5.3' y='59.8' width='0.8' height='0.8' opacity='1'/%3E%3Crect x='8.3' y='18.8' width='0.8' height='0.8' opacity='.35'/%3E%3Crect x='102.4' y='66.5' width='1.1' height='1.1' opacity='.6'/%3E%3Crect x='37.8' y='7.8' width='1.1' height='1.1' opacity='.8'/%3E%3Crect x='46.7' y='38.7' width='0.8' height='0.8' opacity='.35'/%3E%3Crect x='84.2' y='53.4' width='0.8' height='0.8' opacity='1'/%3E%3Crect x='122.2' y='45.7' width='0.8' height='0.8' opacity='.35'/%3E%3Crect x='62.5' y='30.6' width='0.9' height='0.9' opacity='.8'/%3E%3Crect x='77.1' y='61.6' width='0.8' height='0.8' opacity='.8'/%3E%3Crect x='143.9' y='21.9' width='0.8' height='0.8' opacity='1'/%3E%3Crect x='166.1' y='41.4' width='0.9' height='0.9' opacity='1'/%3E%3Crect x='92.7' y='16.8' width='1.1' height='1.1' opacity='.5'/%3E%3Crect x='129.0' y='20.1' width='1.1' height='1.1' opacity='.35'/%3E%3C/svg%3E");animation:bar-glint .9s ease-in-out infinite alternate}
-.home .vr-bar::after{background-position:83px 41px;animation-delay:-.9s}
-@keyframes bar-glint{from{opacity:calc(var(--bar-glitter)*.15)}}
 
 /* no pointer to hover with (phones, tablets): the hands come up by themselves once the page has loaded */
 @media(hover:none){
@@ -75,5 +69,4 @@
 @media(prefers-reduced-motion:reduce){
  .fresco,.fresco-art img{transition-duration:.01s;animation:none}
  .fresco-art img{translate:0 0}
- .home .vr-bar::before,.home .vr-bar::after{animation:none}
 }

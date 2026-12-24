@@ -142,12 +142,10 @@ export default function Home() {
               {services.map((s) => (
                 <article className="service" key={s.title}>
                   <div className="service-icon"><svg viewBox="0 0 24 24">{s.icon}</svg></div>
-                  <div className="service-text">
-                    <h3>{s.title}</h3>
-                    <p>{s.body}</p>
-                    <div className="tags">
-                      {s.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
-                    </div>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                  <div className="tags">
+                    {s.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
                   </div>
                 </article>
               ))}
