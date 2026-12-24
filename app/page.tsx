@@ -4,7 +4,10 @@ import Nav from "@/components/Nav";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import SectionIndicator from "@/components/SectionIndicator";
 import VeeaReveal from "@/components/VeeaReveal";
-import HeroVisual from "@/components/HeroVisual";
+import HeroBackground from "@/components/home/HeroBackground";
+import HeroHands from "@/components/home/HeroHands";
+import PilotBackground from "@/components/home/PilotBackground";
+import "@/components/home/home.css";
 
 import Footer from "@/components/Footer";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -100,7 +103,7 @@ function Eyebrow({ children }: { children: ReactNode }) {
 
 export default function Home() {
   return (
-    <div className="corporate">
+    <div className="corporate home">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
@@ -111,6 +114,8 @@ export default function Home() {
       <SectionIndicator />
       <main id="main">
         <section className="hero" id="home">
+          <HeroBackground />
+          <HeroHands />
           <div className="wrap hero-inner">
             <div>
               <h1>Help build better AI with <VeeaReveal /></h1>
@@ -119,7 +124,6 @@ export default function Home() {
                 <a className="btn btn-light" href="/opportunities">Browse opportunities</a>
               </div>
             </div>
-            <HeroVisual />
           </div>
         </section>
 
@@ -187,6 +191,7 @@ export default function Home() {
       </main>
 
       <Footer />
+      <PilotBackground />
     </div>
   );
 }

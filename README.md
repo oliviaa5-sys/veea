@@ -67,6 +67,20 @@ Pages inside the workspace use the URL hash: `#Home/Offers`, `#Opportunities/p1`
 - `app/square.css` holds the square, outlined look. Remove its import in `app/layout.tsx` to return to rounded corners, or change `--curve` (0 is square, 1 is the original rounding). Write new corners as `calc(8px*var(--curve,1))` so they follow it.
 - Keep weights light. Size, typeface and colour carry the hierarchy; 500 is the heaviest weight outside the logo.
 
+### Homepage hero and backgrounds
+
+Everything here is in `components/home/` and only affects the homepage.
+
+| To change | Edit |
+| --- | --- |
+| How visible the hands are at rest and on hover, tilt, zoom, position | The settings block at the top of `home.css` |
+| Left hand as an outline or shaded | `LEFT_HAND` in `HeroHands.tsx` |
+| The hand images | `public/hero/`. Keep the same shape and a transparent background |
+| Hero background: grain, glitter, speed, colours | The top of `HeroBackground.tsx` |
+| Pilot and footer gradient: sharpness, grain, colours | The top of `PilotBackground.tsx` |
+
+`shader.ts` draws both backgrounds with plain WebGL. It pauses off screen, holds still for people who prefer less motion, and falls back to CSS gradients.
+
 ## What is real and what is a placeholder
 
 | Area | Today |

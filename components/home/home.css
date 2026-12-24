@@ -1,0 +1,76 @@
+/* Homepage only: hero, pilot and footer backgrounds. Everything is scoped to .home, so no other page changes. */
+
+/* ==== Hero settings ==== */
+.home .hero{
+  --rest:.05;     /* how visible the hands are when nobody is hovering: 0 hides them, .05 is 5% */
+  --left:.8;      /* how visible the left hand is on hover: 1 is solid */
+  --right:1;      /* how visible the right hand is on hover: 1 is solid */
+  --words:.42;    /* how much of the hands is left behind the text on hover: lower is easier to read */
+  --fade:1.1s;    /* how long the change takes */
+  --tilt:-22deg;  /* how far the picture leans: 0deg is level, more negative lifts the left arm higher */
+  --u:clamp(1.05px,.1076vw,1.55px); /* zoom: the last value is the largest the hands get */
+  --x:50%;        /* where the fingertips meet, across */
+  --y:50%;        /* where the fingertips meet, down */
+}
+
+.home .hero{display:grid;background:linear-gradient(62deg,#010103 14%,#06070f 34%,#101329 52%,#06070f 66%,#010103 84%);min-height:clamp(540px,calc(88svh - 97px),650px)}
+.home .hero:before{display:none}
+/* the text keeps the homepage's own layout and sizes, and sits on top of the hands */
+.home .hero-inner{margin-block:0}
+.home .hero p{color:#e6e6f1}
+
+.night,.fresco{position:absolute;inset:0;z-index:-1}
+.night{width:100%;height:100%;display:block}
+/* the hands melt into the background toward the sides and the bottom, and step back behind the words */
+@property --behind{syntax:"<number>";inherits:true;initial-value:1}
+.fresco{--behind:1;transition:--behind var(--fade) ease;--sides:linear-gradient(90deg,transparent 0,#000 25%,#000 76%,transparent 100%);--foot:linear-gradient(#000 80%,transparent 97%);--text:radial-gradient(ellipse 450px 44% at calc(50% - 335px) 47%,rgb(0 0 0/var(--behind)) 62%,#000 100%);overflow:hidden;-webkit-mask:var(--sides),var(--foot),var(--text);-webkit-mask-composite:source-in;mask:var(--sides),var(--foot),var(--text);mask-composite:intersect}
+.fresco-art{position:absolute;left:var(--x);top:var(--y);width:0;height:0;rotate:var(--tilt)}
+.fresco-art img{position:absolute;display:block;height:auto;max-width:none;opacity:var(--rest);transition:opacity var(--fade) ease,translate calc(var(--fade)*1.3) cubic-bezier(.22,.7,.2,1)}
+.fresco-robot{left:calc(var(--u)*-884);top:calc(var(--u)*-175);width:calc(var(--u)*883);translate:calc(var(--u)*-26) 0}
+.fresco-human{left:calc(var(--u)*9.7);top:calc(var(--u)*-129.7);width:calc(var(--u)*750);translate:calc(var(--u)*26) 0}
+
+.home .hero:is(:hover,:has(:focus-visible)) .fresco{--behind:var(--words)}
+.home .hero:is(:hover,:has(:focus-visible)) .fresco-art img{translate:0 0}
+.home .hero:is(:hover,:has(:focus-visible)) .fresco-robot{opacity:var(--left)}
+.home .hero:is(:hover,:has(:focus-visible)) .fresco-human{opacity:var(--right)}
+
+/* no pointer to hover with (phones, tablets): the hands come up by themselves once the page has loaded */
+@media(hover:none){
+ .fresco-art img{translate:0 0;animation:hands-in 1.8s .8s ease backwards}
+ .fresco-art .fresco-robot{opacity:var(--left)}
+ .fresco-art .fresco-human{opacity:var(--right)}
+ .home .fresco{--behind:var(--words)}
+}
+@keyframes hands-in{from{opacity:var(--rest)}}
+
+@media(max-width:1254px){.fresco{--text:radial-gradient(ellipse 450px 44% at 290px 47%,rgb(0 0 0/var(--behind)) 62%,#000 100%)}}
+/* narrow screens: the words fill the width, so the hands go under them instead of behind */
+@media(max-width:940px){
+ .home .hero{--u:1.1px;--y:calc(100% - 165px);min-height:0}
+ .home .hero-inner{padding:48px 0 330px}
+ .fresco{--text:linear-gradient(#000,#000)}
+}
+@media(max-width:560px){
+ .home .hero{--u:.78px;--y:calc(100% - 118px)}
+ .home .hero-inner{padding:42px 0 236px}
+}
+
+/* ---- Pilot and footer ----
+   One canvas sits behind both. Until it draws its first frame, or without WebGL, plain CSS gradients show. */
+.home{position:relative}
+.home :is(.pilot,.footer){position:relative;z-index:1}
+.home .pilot{background:linear-gradient(118deg,#101329 8%,#2b2562 40%,#4e3bc5 70%,#1a1a40);padding:clamp(64px,9vw,120px) 0}
+.home .footer{background:linear-gradient(118deg,#101329 10%,#2b2562 60%,#1a1a40)}
+.home:has(.silk[data-ready]) :is(.pilot,.footer){background:none}
+.home .pilot p{color:#f0f0f8}
+.home .pilot .eyebrow{color:#f3f0ff}
+.home .pilot .btn-light:hover{background:var(--night)}
+.home .footer{border-top:1px solid rgb(185 169 255/.28)!important}
+.home .footer :is(p,.footer-bottom,.footer-links,.footer-legal a){color:#dfdfec}
+.home .footer-bottom{border-top-color:rgb(185 169 255/.22)}
+.silk{position:absolute;left:0;bottom:0;width:100%;height:0;z-index:0;display:block}
+
+@media(prefers-reduced-motion:reduce){
+ .fresco,.fresco-art img{transition-duration:.01s;animation:none}
+ .fresco-art img{translate:0 0}
+}
