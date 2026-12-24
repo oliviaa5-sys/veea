@@ -110,13 +110,3 @@ export function runShader(
     still.removeEventListener("change", run);
   };
 }
-
-/** Where each element sits inside `box`, as left, top, right, bottom. Unused slots are far off screen. */
-export function rects(box: DOMRect, elements: Iterable<Element>, slots: number) {
-  const out = new Float32Array(slots * 4).fill(-1e4);
-  [...elements].slice(0, slots).forEach((el, i) => {
-    const b = el.getBoundingClientRect();
-    out.set([b.left - box.left, b.top - box.top, b.right - box.left, b.bottom - box.top], i * 4);
-  });
-  return out;
-}

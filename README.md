@@ -69,17 +69,17 @@ Pages inside the workspace use the URL hash: `#Home/Offers`, `#Opportunities/p1`
 
 ### Homepage hero and backgrounds
 
-Everything here is in `components/home/` and only affects the homepage.
+The hero is in `components/home/`. The footer gradient is on every page; on the homepage it also runs up behind the pilot section.
 
 | To change | Edit |
 | --- | --- |
 | How visible the hands are at rest and on hover, tilt, zoom, position | The settings block at the top of `home.css` |
-| Left hand as an outline or shaded | `LEFT_HAND` in `HeroHands.tsx` |
+| Colour and glitter of the bar that wipes over the changing word | `--bar` and `--bar-glitter` in `home.css`. Timing is at the top of `components/VeeaReveal.tsx` |
 | The hand images | `public/hero/`. Keep the same shape and a transparent background |
 | Hero background: grain, glitter, speed, colours | The top of `HeroBackground.tsx` |
-| Pilot and footer gradient: sharpness, grain, colours | The top of `PilotBackground.tsx` |
+| Pilot and footer gradient: sharpness, grain, colours | The top of `components/FooterBackground.tsx` |
 
-`shader.ts` draws both backgrounds with plain WebGL. It pauses off screen, holds still for people who prefer less motion, and falls back to CSS gradients.
+`lib/shader.ts` draws both backgrounds with plain WebGL. It pauses off screen, holds still for people who prefer less motion, and falls back to CSS gradients.
 
 ## What is real and what is a placeholder
 
@@ -179,4 +179,3 @@ The contributor applies and answers offers. An admin does everything else. The w
 ## Other files
 
 - `support/`, `SUPPORT.md` and `VEEA-DEVELOPMENT.md` describe an earlier hosting setup. Use them for background; where they disagree with this file, this file is current.
-- `package.json` still lists packages that nothing imports, left over from the original starter.

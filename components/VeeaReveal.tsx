@@ -10,10 +10,15 @@ const COVER_CLOSE = 520; // bar sweeps back over the phrase
 const REVEAL_CLOSE = 640; // bar shrinks right to left, uncovering "VEEA"
 const EASE = "cubic-bezier(.65,0,.35,1)";
 
+// How the bar is cropped when `amount` of it (0…1) is showing, anchored to one side
+const crop = (amount: number, side: "left" | "right") =>
+  side === "left" ? `inset(0 ${(1 - amount) * 100}% 0 0)` : `inset(0 0 0 ${(1 - amount) * 100}%)`;
+
 /**
  * Redaction transition between two texts. Every hover plays the whole sequence:
  * open, hold, close. Leaving early never cuts it short; staying keeps it open.
- * The bar only animates `transform`, so it runs on the compositor.
+ * The bar is uncovered rather than stretched, so its glitter stays sharp.
+ * Its colour and glitter are settings in components/home/home.css.
  * Trigger: hovering the closest `.hero` (tap on touch screens).
  */
 export default function VeeaReveal({ rest = "VEEA", open = "your expertise" }: { rest?: string; open?: string }) {
@@ -33,9 +38,8 @@ export default function VeeaReveal({ rest = "VEEA", open = "your expertise" }: {
     const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
     const sweep = async (from: number, to: number, origin: "left" | "right", ms: number) => {
       if (reduced.matches) return;
-      b.style.transformOrigin = origin;
-      b.style.transform = `scaleX(${to})`; // where it rests once the animation ends
-      await b.animate([{ transform: `scaleX(${from})` }, { transform: `scaleX(${to})` }], { duration: ms, easing: EASE })
+      b.style.clipPath = crop(to, origin); // where it rests once the animation ends
+      await b.animate([{ clipPath: crop(from, origin) }, { clipPath: crop(to, origin) }], { duration: ms, easing: EASE })
         .finished.catch(() => {});
     };
 
@@ -71,7 +75,7 @@ export default function VeeaReveal({ rest = "VEEA", open = "your expertise" }: {
       hero.removeEventListener("pointerleave", leave);
       hero.removeEventListener("click", tap);
       b.getAnimations().forEach((a) => a.cancel());
-      b.style.transform = "scaleX(0)";
+      b.style.clipPath = crop(0, "left");
       show("rest");
     };
   }, [rest, open]);

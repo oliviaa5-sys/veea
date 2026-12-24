@@ -6,7 +6,6 @@ import SectionIndicator from "@/components/SectionIndicator";
 import VeeaReveal from "@/components/VeeaReveal";
 import HeroBackground from "@/components/home/HeroBackground";
 import HeroHands from "@/components/home/HeroHands";
-import PilotBackground from "@/components/home/PilotBackground";
 import "@/components/home/home.css";
 
 import Footer from "@/components/Footer";
@@ -191,7 +190,6 @@ export default function Home() {
       </main>
 
       <Footer />
-      <PilotBackground />
     </div>
   );
 }

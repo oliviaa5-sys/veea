@@ -1,9 +1,11 @@
+import FooterBackground from "./FooterBackground";
 import { LogoMark } from "./Logo";
 import Year from "./Year";
 
 export default function Footer() {
   return (
     <footer className="footer">
+      <FooterBackground />
       <div className="wrap">
         <div className="footer-top">
           <div>

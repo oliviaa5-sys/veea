@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { FOLDS, runShader } from "./shader";
+import { FOLDS, runShader } from "@/lib/shader";
 
 // Settings
 const GRAIN = 0.42; // 0 is perfectly smooth

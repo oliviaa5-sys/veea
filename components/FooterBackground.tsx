@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { FOLDS, rects, runShader } from "./shader";
+import { FOLDS, runShader } from "@/lib/shader";
 
 const SHARPNESS = 1; // 0 is soft and hazy, 1 is crisp folds with full colour
 const GRAIN = 0.06; // 0 is perfectly smooth
 
 const FRAGMENT = `${FOLDS}
-uniform vec4 text[1]; // the pilot copy: left, top, right, bottom
+uniform vec4 text;    // the pilot copy: left, top, right, bottom. Far off screen on pages without it
 uniform float foot;   // where the footer starts
 uniform float sharp;
 uniform float grain;
@@ -25,7 +25,7 @@ void main(){
 
   // Text always wins: near the pilot copy and through the footer the pale tones drop out
   // and the folds stay deep indigo. A brightness cap backs that up.
-  vec2 away = max(max(text[0].xy - px, px - text[0].zw), 0.);
+  vec2 away = max(max(text.xy - px, px - text.zw), 0.);
   float open = smoothstep(0., 1., smoothstep(-40., 380., length(away)));
   float low = smoothstep(foot - 220., foot + 60., px.y);
 
@@ -43,24 +43,30 @@ void main(){
   gl_FragColor = vec4(c, 1.);
 }`;
 
-/** One slow gradient behind both the pilot section and the footer. */
-export default function PilotBackground() {
+/**
+ * The slow indigo and lavender gradient behind the footer on every page.
+ * On the homepage it reaches up behind the pilot section too, so the two read as one piece.
+ */
+export default function FooterBackground() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = ref.current!;
+    const footer = canvas.closest(".footer");
+    if (!footer) return;
     const pilot = document.querySelector(".pilot");
-    const footer = document.querySelector(".footer");
     const copy = document.querySelector(".pilot-inner > *");
-    if (!pilot || !footer || !copy) return;
     return runShader(canvas, FRAGMENT, {
-      watch: [pilot, footer],
+      watch: pilot ? [pilot, footer] : [footer],
       measure: ({ gl, at }) => {
-        const box = pilot.getBoundingClientRect();
-        const height = footer.getBoundingClientRect().bottom - box.top;
+        const end = footer.getBoundingClientRect();
+        const box = (pilot ?? footer).getBoundingClientRect();
+        const words = copy?.getBoundingClientRect();
+        const height = end.bottom - box.top;
         canvas.style.height = `${height}px`;
-        gl.uniform4fv(at("text"), rects(box, [copy], 1));
-        gl.uniform1f(at("foot"), box.height);
+        if (words) gl.uniform4f(at("text"), words.left - box.left, words.top - box.top, words.right - box.left, words.bottom - box.top);
+        else gl.uniform4f(at("text"), -1e4, -1e4, -1e4, -1e4);
+        gl.uniform1f(at("foot"), pilot ? end.top - box.top : -60); // without a pilot section, all of it is footer
         gl.uniform1f(at("sharp"), SHARPNESS);
         gl.uniform1f(at("grain"), GRAIN);
         return { width: box.width, height };
