@@ -117,7 +117,7 @@ export default function Home() {
           <HeroHands />
           <div className="wrap hero-inner">
             <div>
-              <h1>Help build better AI with <VeeaReveal /></h1>
+              <h1>Help build better AI <br />with <VeeaReveal /></h1>
               <p>Review AI responses, evaluate images and video, or put your language and subject knowledge to work on remote projects.</p>
               <div className="actions">
                 <a className="btn btn-light" href="/opportunities">Browse opportunities</a>
