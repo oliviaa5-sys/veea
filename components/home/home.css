@@ -1,40 +1,24 @@
 /* Homepage only: hero and pilot. Everything is scoped to .home, so no other page changes. */
 
-/* ==== Hero settings ==== */
+/* ==== Hero settings (the globe has its own, at the top of HeroGlobe.tsx) ==== */
 .home .hero{
-  --rest:.05;     /* how visible the hands are when nobody is hovering: 0 hides them, .05 is 5% */
-  --left:.8;      /* how visible the left hand is on hover: 1 is solid */
-  --right:1;      /* how visible the right hand is on hover: 1 is solid */
-  --words:.42;    /* how much of the hands is left behind the text on hover: lower is easier to read */
-  --fade:1.1s;    /* how long the change takes */
-  --tilt:-22deg;  /* how far the picture leans: 0deg is level, more negative lifts the left arm higher */
-  --u:clamp(1.05px,.1076vw,1.55px); /* zoom: the last value is the largest the hands get */
-  --x:50%;        /* where the fingertips meet, across */
-  --y:50%;        /* where the fingertips meet, down */
   --bar:#101329;  /* colour of the bar that wipes over VEEA / your expertise */
   --bar-glitter:1; /* the specks on that bar: 0 turns them off */
 }
 
 .home .hero{display:grid;background:linear-gradient(62deg,#010103 14%,#06070f 34%,#101329 52%,#06070f 66%,#010103 84%);min-height:clamp(540px,calc(88svh - 97px),650px)}
 .home .hero:before{display:none}
-/* the text keeps the homepage's own layout and sizes, and sits on top of the hands */
+/* the text keeps the homepage's own layout and sizes, and sits on top of the globe */
 .home .hero-inner{margin-block:0}
 .home .hero p{color:#e6e6f1}
 
-.night,.fresco{position:absolute;inset:0;z-index:-1}
-.night{width:100%;height:100%;display:block}
-/* the hands melt into the background toward the sides and the bottom, and step back behind the words */
-@property --behind{syntax:"<number>";inherits:true;initial-value:1}
-.fresco{--behind:1;transition:--behind var(--fade) ease;--sides:linear-gradient(90deg,transparent 0,#000 25%,#000 76%,transparent 100%);--foot:linear-gradient(#000 80%,transparent 97%);--text:radial-gradient(ellipse 450px 44% at calc(50% - 335px) 47%,rgb(0 0 0/var(--behind)) 62%,#000 100%);overflow:hidden;-webkit-mask:var(--sides),var(--foot),var(--text);-webkit-mask-composite:source-in;mask:var(--sides),var(--foot),var(--text);mask-composite:intersect}
-.fresco-art{position:absolute;left:var(--x);top:var(--y);width:0;height:0;rotate:var(--tilt)}
-.fresco-art img{position:absolute;display:block;height:auto;max-width:none;opacity:var(--rest);transition:opacity var(--fade) ease,translate calc(var(--fade)*1.3) cubic-bezier(.22,.7,.2,1)}
-.fresco-robot{left:calc(var(--u)*-884);top:calc(var(--u)*-175);width:calc(var(--u)*883);translate:calc(var(--u)*-26) 0}
-.fresco-human{left:calc(var(--u)*9.7);top:calc(var(--u)*-129.7);width:calc(var(--u)*750);translate:calc(var(--u)*26) 0}
-
-.home .hero:is(:hover,:has(:focus-visible)) .fresco{--behind:var(--words)}
-.home .hero:is(:hover,:has(:focus-visible)) .fresco-art img{translate:0 0}
-.home .hero:is(:hover,:has(:focus-visible)) .fresco-robot{opacity:var(--left)}
-.home .hero:is(:hover,:has(:focus-visible)) .fresco-human{opacity:var(--right)}
+.night{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block}
+/* the globe and the network behind the words, which dims where the text sits */
+.globe{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%;--words:radial-gradient(ellipse 470px 46% at calc(50% - 335px) 47%,rgb(0 0 0/.34) 55%,#000 100%);mask:var(--words)}
+/* the label on a box: pale while a person is looking, lime once they have answered */
+.globe-tag{position:absolute;left:0;top:0;opacity:0;padding:3px 8px;background:#e6e6ff;color:#101329;font:500 12px/1.5 var(--mono);white-space:nowrap;will-change:transform,opacity}
+.globe-tag[data-done]{background:var(--lime)}
 
 /* the bar that wipes over the changing word: a strip of the background, with its own specks catching the light */
 .home .veea-reveal .vr-bar{background:linear-gradient(62deg,color-mix(in srgb,var(--bar),#000 38%),var(--bar) 38%,var(--bar) 66%,color-mix(in srgb,var(--bar),#000 30%))}
@@ -45,26 +29,14 @@
 /* the headline breaks in the same place in every browser; on small phones it is free to wrap */
 @media(max-width:419px){.home .hero h1 br{display:none}}
 
-/* no pointer to hover with (phones, tablets): the hands come up by themselves once the page has loaded */
-@media(hover:none){
- .fresco-art img{translate:0 0;animation:hands-in 1.8s .8s ease backwards}
- .fresco-art .fresco-robot{opacity:var(--left)}
- .fresco-art .fresco-human{opacity:var(--right)}
- .home .fresco{--behind:var(--words)}
-}
-@keyframes hands-in{from{opacity:var(--rest)}}
-
-@media(max-width:1254px){.fresco{--text:radial-gradient(ellipse 450px 44% at 290px 47%,rgb(0 0 0/var(--behind)) 62%,#000 100%)}}
-/* narrow screens: the words fill the width, so the hands go under them instead of behind */
+@media(max-width:1254px){.globe canvas{--words:radial-gradient(ellipse 470px 46% at 290px 47%,rgb(0 0 0/.34) 55%,#000 100%)}}
+/* narrow screens: the words fill the width, so the globe goes under them */
 @media(max-width:940px){
- .home .hero{--u:1.1px;--y:calc(100% - 165px);min-height:0}
+ .home .hero{min-height:0}
  .home .hero-inner{padding:48px 0 330px}
- .fresco{--text:linear-gradient(#000,#000)}
+ .globe canvas{--words:linear-gradient(rgb(0 0 0/.4) 45%,#000 62%)}
 }
-@media(max-width:560px){
- .home .hero{--u:.78px;--y:calc(100% - 118px)}
- .home .hero-inner{padding:42px 0 236px}
-}
+@media(max-width:560px){.home .hero-inner{padding:42px 0 236px}}
 
 /* ---- Pilot ----
    It shares the footer's moving background (components/FooterBackground.tsx), which reaches up behind it.
@@ -76,7 +48,5 @@
 .home .pilot .btn-light:hover{background:var(--night)}
 
 @media(prefers-reduced-motion:reduce){
- .fresco,.fresco-art img{transition-duration:.01s;animation:none}
- .fresco-art img{translate:0 0}
  .home .vr-bar::before,.home .vr-bar::after{animation:none}
 }

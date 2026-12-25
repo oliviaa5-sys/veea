@@ -5,7 +5,7 @@ import AnnouncementBanner from "@/components/AnnouncementBanner";
 import SectionIndicator from "@/components/SectionIndicator";
 import VeeaReveal from "@/components/VeeaReveal";
 import HeroBackground from "@/components/home/HeroBackground";
-import HeroHands from "@/components/home/HeroHands";
+import HeroGlobe from "@/components/home/HeroGlobe";
 import "@/components/home/home.css";
 
 import Footer from "@/components/Footer";
@@ -114,7 +114,7 @@ export default function Home() {
       <main id="main">
         <section className="hero" id="home">
           <HeroBackground />
-          <HeroHands />
+          <HeroGlobe />
           <div className="wrap hero-inner">
             <div>
               <h1>Help build better AI <br />with <VeeaReveal /></h1>
