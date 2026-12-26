@@ -3,11 +3,11 @@
 import { useEffect, useRef } from "react";
 
 // Tuning knobs (ms)
-const COVER_OPEN = 620; // bar sweeps over "VEEA" and grows to the phrase in one move
+const COVER_OPEN = 620; // bar sweeps over "Mauliv" and grows to the phrase in one move
 const REVEAL_OPEN = 560; // bar clears left to right, uncovering the phrase
 const HOLD = 700; // least time the phrase stays readable, even after a brief hover
 const COVER_CLOSE = 520; // bar sweeps back over the phrase
-const REVEAL_CLOSE = 640; // bar shrinks right to left, uncovering "VEEA"
+const REVEAL_CLOSE = 640; // bar shrinks right to left, uncovering "Mauliv"
 const EASE = "cubic-bezier(.65,0,.35,1)";
 
 // How the bar is cropped when `amount` of it (0…1) is showing, anchored to one side
@@ -21,7 +21,7 @@ const crop = (amount: number, side: "left" | "right") =>
  * Its colour and glitter are settings in components/home/home.css.
  * Trigger: hovering the closest `.hero` (tap on touch screens).
  */
-export default function VeeaReveal({ rest = "VEEA", open = "your expertise" }: { rest?: string; open?: string }) {
+export default function MaulivReveal({ rest = "Mauliv", open = "your expertise" }: { rest?: string; open?: string }) {
   const root = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
 
@@ -81,7 +81,7 @@ export default function VeeaReveal({ rest = "VEEA", open = "your expertise" }: {
   }, [rest, open]);
 
   return (
-    <span className="veea-reveal" ref={root} data-shown="rest">
+    <span className="Mauliv-reveal" ref={root} data-shown="rest">
       <span className="vr-word">{rest}</span>
       <span className="vr-phrase" aria-hidden="true">{open}</span>
       <span className="vr-bar" ref={bar} aria-hidden="true" />

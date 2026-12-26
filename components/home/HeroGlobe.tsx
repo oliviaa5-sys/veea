@@ -14,18 +14,9 @@ const MOUSE = 1; // how much everything leans toward the pointer: 0 is not at al
 const SPEED = 1; // 0.5 is half as fast
 const VIOLET = [0.725, 0.663, 1], LIME = [0.851, 0.976, 0.616], PALE = [0.9, 0.9, 1];
 
-// What the model asks, and what a person answers. One per service on the page.
-const TASKS = [
-  ["Which answer is better?", "Response B"],
-  ["Is this claim true?", "Verified"],
-  ["What is in this image?", "Cyclist"],
-  ["Does step 3 follow?", "No, fix it"],
-  ["Does this voice sound natural?", "4 out of 5"],
-  ["Do both reviewers agree?", "Yes"],
-];
-// Seconds: the question flies out, a person looks at it, decides, and the answer flies back and spreads
-const ASK = 1.5, LOOK = 1.5, DECIDED = 1.7, BACK = 1.3, SPREAD = 1.9, REST = 0.6;
-const ROUND = ASK + LOOK + DECIDED + BACK + SPREAD + REST;
+// Seconds: a signal flies from the model to a person, the globe lights up around them, and it flies back and spreads
+const OUT = 1.5, LIGHT = 1.7, BACK = 1.3, SPREAD = 1.9, REST = 0.4;
+const ROUND = OUT + LIGHT + BACK + SPREAD + REST;
 
 // One shape draws everything: a line with round ends. With both ends in one place it is a dot.
 const VERTEX = `#version 300 es
@@ -51,7 +42,7 @@ void main(){
 const SIZE = 11; // numbers per shape
 
 type P = { x: number; y: number; z: number; show?: number };
-type Job = { task: number; from: number; person: number; start: number; lane: number };
+type Job = { from: number; person: number; start: number };
 
 const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 const ease = (t: number) => t * t * (3 - 2 * t);
@@ -59,11 +50,10 @@ const bit = (hex: string, i: number) => (parseInt(hex[i >> 2], 16) >> (3 - (i & 
 
 /** A globe of reviewers and the model they teach. Decorative, so it is hidden from screen readers. */
 export default function HeroGlobe() {
-  const box = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const root = box.current!, canvas = ref.current!;
+    const canvas = ref.current!;
     const hero = canvas.closest<HTMLElement>(".hero");
     const gl = canvas.getContext("webgl2", { alpha: true, antialias: false, depth: false, powerPreference: "low-power" });
     if (!hero || !gl) return;
@@ -113,6 +103,7 @@ export default function HeroGlobe() {
       if (bit(HOME, i)) people.push(land.length);
       land.push([r * Math.sin(lon), y, r * Math.cos(lon)]);
     }
+    const glow = new Float32Array(land.length); // how lit up each point is
     const joined: number[][] = [];
     for (let a = 0; a < land.length; a++) for (let b = a + 1; b < land.length; b++) {
       const d = Math.hypot(land[a][0] - land[b][0], land[a][1] - land[b][1], land[a][2] - land[b][2]);
@@ -130,9 +121,7 @@ export default function HeroGlobe() {
 
     let width = 0, height = 0, narrow = false, clock = 0, last = 0, request = 0, seen = false;
     const aim = { x: 0, y: 0 }, lean = { x: 0, y: 0 };
-    const jobs: Job[] = [0, 1, 2].map((lane) => ({ task: lane, from: 0, person: -1, start: -ROUND, lane }));
-    let nextTask = 0;
-    const tags = [...root.querySelectorAll<HTMLElement>(".globe-tag")];
+    const jobs: Job[] = [0, 1, 2].map(() => ({ from: 0, person: -1, start: -ROUND }));
 
     const spots: P[] = land.map(() => ({ x: 0, y: 0, z: 0 }));
     const nodes: P[] = Array.from({ length: COLS * ROWS }, () => ({ x: 0, y: 0, z: 0 }));
@@ -197,8 +186,13 @@ export default function HeroGlobe() {
       for (const [a, b] of joined) {
         const p = spots[a], q = spots[b], z = Math.min(p.z, q.z);
         line(p.x, p.y, q.x, q.y, 0.5, VIOLET, z > 0 ? 0.14 + 0.34 * z : 0.05);
+        const both = Math.min(glow[a], glow[b]);
+        if (both > 0.02 && z > 0) line(p.x, p.y, q.x, q.y, 0.6 + both * 0.6, LIME, both);
       }
-      for (const p of spots) dot(p.x, p.y, p.z > 0 ? 1 + 0.75 * p.z : 0.8, VIOLET, p.z > 0 ? 0.4 + 0.6 * p.z : 0.1);
+      spots.forEach((p, i) => {
+        dot(p.x, p.y, p.z > 0 ? 1 + 0.75 * p.z : 0.8, VIOLET, p.z > 0 ? 0.4 + 0.6 * p.z : 0.1);
+        if (glow[i] > 0.02 && p.z > 0) { dot(p.x, p.y, 1.5 + glow[i] * 1.4, LIME, glow[i]); dot(p.x, p.y, 13, LIME, glow[i] * 0.5, 1); }
+      });
       // people at work: a soft lime light that comes and goes
       people.forEach((i, n) => {
         const on = Math.pow(0.5 + 0.5 * Math.sin(t * (0.5 + (n % 7) * 0.09) + n * 2.4), 10);
@@ -211,11 +205,11 @@ export default function HeroGlobe() {
         line(gx + x * (far + size), gy + y * (far + size), gx + x * far, gy + y * far, 0.5, PALE, 0, show);
       }
 
-      // the work itself
+      // signals: out to a person, a light where they land, and back again
+      glow.fill(0);
       const wake: { node: number; age: number }[] = [];
       for (const job of jobs) {
         let age = t - job.start;
-        const tag = tags[job.lane];
         if (age >= ROUND) {
           // pick somebody facing us, away from the other two, and a node just past the headline
           const free = people.filter((i) => spots[i].z > 0.45 && jobs.every((o) => o === job || o.person < 0 || Math.hypot(spots[i].x - spots[o.person].x, spots[i].y - spots[o.person].y) > R * 0.42));
@@ -227,9 +221,7 @@ export default function HeroGlobe() {
           if (!free.length || !nodesNear.length) continue;
           job.person = free[Math.floor(Math.random() * free.length)];
           job.from = nodesNear[Math.floor(Math.random() * nodesNear.length)];
-          job.task = nextTask++ % TASKS.length;
           job.start = t; age = 0;
-          if (tag) tag.children[0].textContent = TASKS[job.task][0];
         }
         if (job.person < 0) continue;
         const p = nodes[job.from], q = spots[job.person];
@@ -246,25 +238,22 @@ export default function HeroGlobe() {
           const h = on(back ? 1 - head : head);
           dot(h.x, h.y, 2.4, c, 1); dot(h.x, h.y, 17, c, 0.65, 1);
         };
-        const asked = age - ASK, decided = asked - LOOK, returned = decided - DECIDED, home = returned - BACK;
-        if (age < ASK) { fly(age / ASK, PALE, false); dot(p.x, p.y, 3, PALE, 1 - age / ASK); }
-        if (asked >= 0 && returned < 0.35) {
-          // the box a labelling tool draws: it closes in on the point, then turns lime with the answer
-          const open = ease(clamp(asked / 0.4)), leave = 1 - clamp(returned / 0.35), color = decided >= 0 ? LIME : PALE;
-          const w = mix(46, 21, open), h = mix(38, 16, open), a = open * leave;
-          for (const [x0, y0, x1, y1] of [[-w, -h, w, -h], [w, -h, w, h], [w, h, -w, h], [-w, h, -w, -h]]) line(q.x + x0, q.y + y0, q.x + x1, q.y + y1, 0.75, color, a * 0.95);
-          for (const x of [-w, w]) for (const y of [-h, h]) dot(q.x + x, q.y + y, 2.1, color, a);
-          dot(q.x, q.y, 2.6, color, a); dot(q.x, q.y, 24, color, a * 0.4, 1);
-          if (decided >= 0 && decided < 0.8) {
-            const r = 14 + decided * 62, f = (1 - decided / 0.8) * 0.8;
-            for (let i = 0; i < 36; i++) { const m = (i * Math.PI) / 18, n = ((i + 1) * Math.PI) / 18; line(q.x + Math.cos(m) * r, q.y + Math.sin(m) * r, q.x + Math.cos(n) * r, q.y + Math.sin(n) * r, 0.7, LIME, f); }
-          }
-        }
-        if (tag) {
-          const show = clamp((asked - 0.2) / 0.25) * (1 - clamp((returned + 0.05) / 0.25)), done = decided >= 0;
-          if (done !== (tag.dataset.done === "")) { if (done) { tag.dataset.done = ""; tag.children[0].textContent = TASKS[job.task][1]; } else { delete tag.dataset.done; tag.children[0].textContent = TASKS[job.task][0]; } }
-          tag.style.opacity = String(show);
-          if (show > 0) tag.style.transform = `translate(${Math.round(clamp(q.x - 22, 8, width - tag.offsetWidth - 8))}px,${Math.round(q.y - 17 - tag.offsetHeight)}px)`;
+        const landed = age - OUT, returned = landed - LIGHT, home = returned - BACK;
+        if (age < OUT) { fly(age / OUT, PALE, false); dot(p.x, p.y, 3, PALE, 1 - age / OUT); }
+        if (landed >= 0 && returned < 0.4) {
+          // it lands with a flash, which settles into a steady light until the answer leaves
+          const flash = Math.exp(-landed * 3.2), stay = 1 - clamp(returned / 0.4);
+          dot(q.x, q.y, 2.6 + flash * 2.6, LIME, stay);
+          dot(q.x, q.y, 1.6 + flash * 1.6, PALE, stay * (0.4 + 0.6 * flash));
+          dot(q.x, q.y, 30 + flash * 62, LIME, stay * (0.5 + 0.4 * flash), 1);
+          dot(q.x, q.y, 16 + flash * 26, PALE, stay * flash, 1);
+          // and spreads to the people around, along the lines that join them
+          const [x, y, z] = land[job.person];
+          land.forEach((v, i) => {
+            const d = Math.hypot(v[0] - x, v[1] - y, v[2] - z);
+            if (d > 0.75) return;
+            glow[i] = Math.max(glow[i], Math.exp(-((d - landed * 0.4) ** 2) / 0.006) * Math.exp(-d * 2.1) * clamp(1.15 - landed / LIGHT), d < 0.01 ? stay : 0);
+          });
         }
         if (returned >= 0 && home < 0) fly(returned / BACK, LIME, true);
         if (home >= 0 && home < SPREAD) wake.push({ node: job.from, age: home });
@@ -306,15 +295,15 @@ export default function HeroGlobe() {
       gl.uniform2f(gl.getUniformLocation(program, "size"), width, height);
       gl.uniform1f(gl.getUniformLocation(program, "ratio"), ratio);
       draw();
-      if (still.matches) { // hold one moment that shows the idea: a verdict just given
+      if (still.matches) { // hold one moment that shows the idea: a signal has just landed
         jobs[0].start = clock - ROUND;
         draw();
-        clock = jobs[0].start + ASK + LOOK + 0.35;
+        clock = jobs[0].start + OUT + 0.42;
         draw();
       }
     };
 
-    // start with the first question already on its way, and the others spaced out behind it
+    // start with the first signal already on its way, and the others spaced out behind it
     clock = 57;
     jobs.forEach((job, i) => { job.start = clock - ROUND + 0.25 + (i * ROUND) / 3; });
 
@@ -348,10 +337,7 @@ export default function HeroGlobe() {
   }, []);
 
   return (
-    <div className="globe" ref={box} aria-hidden="true">
-      <canvas ref={ref} />
-      {[0, 1, 2].map((i) => <div className="globe-tag" key={i}><span /></div>)}
-    </div>
+    <div className="globe" aria-hidden="true"><canvas ref={ref} /></div>
   );
 }
 

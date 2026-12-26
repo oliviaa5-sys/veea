@@ -1,11 +1,11 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
-export const metadata = { title: "About us | VEEA" };
+export const metadata = { title: "About us | Mauliv" };
 
 // Replace the illustrative profiles with approved team details before launch.
 const team = [
-  ["Alex Morgan","Founder","Sets the direction for VEEA and works with early clients."],
+  ["Alex Morgan","Founder","Sets the direction for Mauliv and works with early clients."],
   ["Jordan Lee","Engineering","Builds the tools contributors use to evaluate AI responses."],
   ["Sam Rivera","Product design","Makes applications and project instructions easier to follow."],
   ["Taylor Brooks","Contributor operations","Helps contributors get started and find relevant projects."],
@@ -25,9 +25,9 @@ export default function Company() {
           <p className="lead">Our mission is to bring human judgment into the way AI is trained and tested. We want people who know a subject, speak a language or notice a subtle detail to have a say in what a good answer looks like.</p>
         </section>
         <section id="about">
-          <h2>About VEEA</h2>
+          <h2>About Mauliv</h2>
           <div>
-            <p>VEEA is an emerging AI data services company. We help teams evaluate model responses, annotate images and video, and review complex reasoning. Contributors compare outputs and explain where a model gets something wrong.</p>
+            <p>Mauliv is an emerging AI data services company. We help teams evaluate model responses, annotate images and video, and review complex reasoning. Contributors compare outputs and explain where a model gets something wrong.</p>
             <a href="/opportunities">Browse opportunities →</a>
           </div>
         </section>

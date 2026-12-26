@@ -144,12 +144,12 @@ html,body,.corporate{font-family:var(--font-geist-sans),Inter,ui-sans-serif,syst
 .corporate .section-bar-label{display:inline-block;animation:announce-in .45s cubic-bezier(.22,.61,.36,1)}
 @media(max-width:700px){.corporate .section-bar{top:66px}}
 
-/* VEEA hero redaction (see components/VeeaReveal.tsx). The wider phrase sizes the
+/* Mauliv hero redaction (see components/MaulivReveal.tsx). The wider phrase sizes the
    box, so nothing reflows and the left edge stays fixed; only the bar moves. */
-.corporate .veea-reveal{position:relative;display:inline-block;white-space:nowrap;color:var(--violet)}
-.corporate .veea-reveal .vr-word{position:absolute;left:0;top:0}
-.corporate .veea-reveal .vr-bar{position:absolute;left:-.04em;right:-.04em;top:.06em;bottom:-.04em;background:currentColor;clip-path:inset(0 100% 0 0);pointer-events:none}
-.corporate .veea-reveal:not([data-shown=rest]) .vr-word,.corporate .veea-reveal:not([data-shown=open]) .vr-phrase{opacity:0}
+.corporate .Mauliv-reveal{position:relative;display:inline-block;white-space:nowrap;color:var(--violet)}
+.corporate .Mauliv-reveal .vr-word{position:absolute;left:0;top:0}
+.corporate .Mauliv-reveal .vr-bar{position:absolute;left:-.04em;right:-.04em;top:.06em;bottom:-.04em;background:currentColor;clip-path:inset(0 100% 0 0);pointer-events:none}
+.corporate .Mauliv-reveal:not([data-shown=rest]) .vr-word,.corporate .Mauliv-reveal:not([data-shown=open]) .vr-phrase{opacity:0}
 
 /* remove hover lift/expand on cards everywhere */
 .project-card:hover{transform:none}

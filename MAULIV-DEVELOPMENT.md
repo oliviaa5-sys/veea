@@ -1,5 +1,5 @@
-# VEEA private pilot
-The corporate site uses the supplied veea-main homepage. Contributor sign-in is at /contributor and uses the hosted ChatGPT session. A first-time contributor must create a profile. The /client route handles inquiries. /operations checks the signed-in owner email against its server-side digest. Update the digest if the site owner changes. Each route reads an account-scoped projection of the existing D1 data. The private pilot only supports the owner's own records, not multiple teams.
+# Mauliv private pilot
+The corporate site uses the supplied Mauliv-main homepage. Contributor sign-in is at /contributor and uses the hosted ChatGPT session. A first-time contributor must create a profile. The /client route handles inquiries. /operations checks the signed-in owner email against its server-side digest. Update the digest if the site owner changes. Each route reads an account-scoped projection of the existing D1 data. The private pilot only supports the owner's own records, not multiple teams.
 
 To test the lifecycle, create a profile, take assessments and apply to a sample project. In /operations under Projects, enter the prompt, two responses and rubric to assign the task. Refresh the contributor page and submit the evaluation. Approve it under Task review, then finish and rate it under Projects. Quality averages rated completed projects equally. Assessments are introductory demonstrations, with answer keys available to the browser. They do not affect quality. Payments remain manual.
 

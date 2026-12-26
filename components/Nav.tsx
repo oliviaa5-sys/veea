@@ -60,9 +60,9 @@ export default function Nav({showBusiness=true}:{showBusiness?:boolean}) {
   return (
     <header className="nav" ref={header}>
       <div className="wrap navinner">
-        <a className="logo" href="/" aria-label="VEEA home">
+        <a className="logo" href="/" aria-label="Mauliv home">
           <LogoMark />
-          VEEA<span style={{ color: "#6650e1" }}>.</span>
+          Mauliv<span style={{ color: "#6650e1" }}>.</span>
         </a>
         <button
           className="menu"

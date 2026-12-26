@@ -22,7 +22,7 @@ export default function Support(){
  const [draft,setDraft]=useState<{id:string,summary:string,details:string}|null>(null);
  const [error,setError]=useState("");
  const [receipt,setReceipt]=useState("");
- const [mode,setMode]=useState("Answers from VEEA’s contributor FAQ");
+ const [mode,setMode]=useState("Answers from Mauliv’s contributor FAQ");
  const input=useRef<HTMLInputElement>(null);
  const button=useRef<HTMLButtonElement>(null);
  const log=useRef<HTMLDivElement>(null);
@@ -40,7 +40,7 @@ export default function Support(){
    let reply;
    try{reply=await request<{ai:boolean,answer:string,escalate:boolean}>({action:"chat",history});if(!reply.answer)throw Error()}
    catch{reply=fallback(q)}
-   setMode(reply.ai?"AI reply based on VEEA’s FAQ":"FAQ mode · AI unavailable");
+   setMode(reply.ai?"AI reply based on Mauliv’s FAQ":"FAQ mode · AI unavailable");
    setMessages([...history,{role:"assistant",content:reply.answer}]);
    setPrompt(reply.escalate);setBusy(false);
  }
@@ -67,7 +67,7 @@ export default function Support(){
    <div className="chat-body" id="support-chat" inert={!open}>
      {draft?<form className="ticket-form" onSubmit={submit}>
        <strong>Create a support ticket</strong>
-       <small>VEEA support receives your account email and the fields below. Your chat history stays out of the ticket.</small>
+       <small>Mauliv support receives your account email and the fields below. Your chat history stays out of the ticket.</small>
        <label>Subject<input required maxLength={100} value={draft.summary} onChange={e=>setDraft({...draft,summary:e.target.value})}/></label>
        <label>Details<textarea required maxLength={1600} rows={4} value={draft.details} onChange={e=>setDraft({...draft,details:e.target.value})}/></label>
        <small>Leave out passwords, ID numbers and payment details.</small>

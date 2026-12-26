@@ -1,6 +1,6 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-export const metadata = {title:"Blogs | VEEA"};
+export const metadata = {title:"Blogs | Mauliv"};
 
 export default function Blogs(){
   return (

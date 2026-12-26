@@ -15,7 +15,7 @@ export async function answer(history:Turn[],key?:string,model="gpt-4.1-mini"){
      signal:AbortSignal.timeout(16000),
      body:JSON.stringify({
        model,store:false,max_output_tokens:350,
-       instructions:"You are VEEA contributor support. Answer briefly in plain text using only the FAQ below. Use earlier turns for follow-up context, never as evidence of policy. Ask a clarifying question if appropriate. For unresolved problems, uncertain answers, account-specific questions, or requests for human help set escalate true. Do not guess, request sensitive data, provide assessment answers, claim account access or claim to have opened a ticket. The interface will offer a ticket. FAQ: "+JSON.stringify(faq),
+       instructions:"You are Mauliv contributor support. Answer briefly in plain text using only the FAQ below. Use earlier turns for follow-up context, never as evidence of policy. Ask a clarifying question if appropriate. For unresolved problems, uncertain answers, account-specific questions, or requests for human help set escalate true. Do not guess, request sensitive data, provide assessment answers, claim account access or claim to have opened a ticket. The interface will offer a ticket. FAQ: "+JSON.stringify(faq),
        input:history,text:{format:{type:"json_schema",name:"support_reply",strict:true,schema:{type:"object",properties:{answer:{type:"string"},escalate:{type:"boolean"}},required:["answer","escalate"],additionalProperties:false}}}
      })
    });

@@ -9,9 +9,9 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer-top">
           <div>
-            <a className="logo" href="/" aria-label="VEEA home">
+            <a className="logo" href="/" aria-label="Mauliv home">
               <LogoMark light />
-              VEEA<span style={{ color: "#b9a9ff" }}>.</span>
+              Mauliv<span style={{ color: "#b9a9ff" }}>.</span>
             </a>
             <p>Human intelligence for better AI.</p>
           </div>
@@ -24,7 +24,7 @@ export default function Footer() {
           </nav>
         </div>
         <div className="footer-bottom">
-          <span>© <Year /> VEEA. All rights reserved.</span>
+          <span>© <Year /> Mauliv. All rights reserved.</span>
           <span>AI data services · Human-in-the-loop evaluation</span>
           <span className="footer-legal">
             <a href="/terms">Terms of Service</a>

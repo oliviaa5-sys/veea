@@ -1,6 +1,6 @@
-# VEEA
+# Mauliv
 
-VEEA is an AI data services company: people review AI answers, label data and check quality for teams that build models. This repository holds the public website, the contributor workspace and a small operations (admin) area.
+Mauliv is an AI data services company: people review AI answers, label data and check quality for teams that build models. This repository holds the public website, the contributor workspace and a small operations (admin) area.
 
 **Current state:** the interface is complete enough to click through. There is no authentication and no database connected, so nothing is stored. See [What is real and what is a placeholder](#what-is-real-and-what-is-a-placeholder).
 
@@ -74,7 +74,7 @@ The hero is in `components/home/`. The footer gradient is on every page; on the 
 | To change | Edit |
 | --- | --- |
 | The globe: size, position, which part of the world faces the visitor, how far it turns, speed, how much it follows the mouse | `GLOBE`, `SPEED` and `MOUSE` at the top of `HeroGlobe.tsx` |
-| Colour and glitter of the bar that wipes over the changing word | `--bar` and `--bar-glitter` in `home.css`. Timing is at the top of `components/VeeaReveal.tsx` |
+| Colour and glitter of the bar that wipes over the changing word | `--bar` and `--bar-glitter` in `home.css`. Timing is at the top of `components/MaulivReveal.tsx` |
 | The questions people are asked and their answers | `TASKS` at the top of `HeroGlobe.tsx` |
 | Hero background: grain, glitter, speed, colours | The top of `HeroBackground.tsx` |
 | Pilot and footer gradient: sharpness, grain, colours | The top of `components/FooterBackground.tsx` |
@@ -178,4 +178,4 @@ The contributor applies and answers offers. An admin does everything else. The w
 
 ## Other files
 
-- `support/`, `SUPPORT.md` and `VEEA-DEVELOPMENT.md` describe an earlier hosting setup. Use them for background; where they disagree with this file, this file is current.
+- `support/`, `SUPPORT.md` and `Mauliv-DEVELOPMENT.md` describe an earlier hosting setup. Use them for background; where they disagree with this file, this file is current.
