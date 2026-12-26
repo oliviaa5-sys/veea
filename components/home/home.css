@@ -1,6 +1,6 @@
 /* Homepage only: hero and pilot. Everything is scoped to .home, so no other page changes. */
 
-/* ==== Hero settings (the globe has its own, at the top of HeroGlobe.tsx) ==== */
+/* ==== Hero settings ==== */
 .home .hero{
   --bar:#101329;  /* colour of the bar that wipes over Mauliv / your expertise */
   --bar-glitter:1; /* the specks on that bar: 0 turns them off */
@@ -8,14 +8,51 @@
 
 .home .hero{display:grid;background:linear-gradient(62deg,#010103 14%,#06070f 34%,#101329 52%,#06070f 66%,#010103 84%);min-height:clamp(540px,calc(88svh - 97px),650px)}
 .home .hero:before{display:none}
-/* the text keeps the homepage's own layout and sizes, and sits on top of the globe */
+/* the text keeps the homepage's own layout and sizes, and sits on top of the background */
 .home .hero-inner{margin-block:0}
 .home .hero p{color:#e6e6f1}
 
 .night{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block}
-/* the globe and the network behind the words, which dims where the text sits */
-.globe{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.globe canvas{position:absolute;inset:0;width:100%;height:100%;--words:radial-gradient(ellipse 470px 46% at calc(50% - 335px) 47%,rgb(0 0 0/.34) 55%,#000 100%);mask:var(--words)}
+/* the drawing beside the words (HeroVisual.tsx). Only transform and opacity are animated, so nothing is redrawn as it moves. */
+.hero-visual{position:relative;min-width:0;align-self:center}
+.hv{position:relative;aspect-ratio:1;container-type:inline-size;will-change:transform}
+.hv svg{position:absolute;display:block;overflow:visible;pointer-events:none}
+.hv .hv-frame{inset:0;width:100%}
+.hv-layer{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.hv-heading{animation:hv-appear .4s ease-out}
+.hv-spin{animation:hv-spin 90s linear infinite}
+.hv-ring{animation-duration:42s}
+.hv-ring-in{animation-duration:75s;animation-direction:reverse}
+.hv-hex{animation-duration:40s;animation-direction:reverse}
+.hv-halo{animation:hv-breathe 6s ease-in-out infinite}
+.hv-breathe{animation:hv-breathe 4s ease-in-out infinite}
+.hv-heart{animation:hv-beat 2s ease-in-out infinite}
+.hv-core{cursor:pointer;pointer-events:auto}
+.hv-burst{animation:hv-burst 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+.hv-edges{transition:opacity .45s ease}
+.hv-focus .hv-edges{opacity:.35}
+.hv-spoke{stroke:#d9f99d;stroke-width:2;stroke-linecap:round;opacity:0;transition:opacity .4s ease}
+.hv-spoke.on{opacity:.9}
+.hv-signal{opacity:0;animation:hv-travel 3s cubic-bezier(.45,.05,.55,.95) infinite,hv-fade 3s linear infinite}
+.hv-spark{animation:hv-twinkle 3.6s ease-in-out infinite}
+.hv-cross{animation-duration:5s}
+.hv-node{position:absolute;width:6.154%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;cursor:pointer;outline:none;pointer-events:auto;transition:scale .5s cubic-bezier(.2,.8,.2,1)}
+.hv-node svg{inset:0;width:100%;animation:hv-pulse 3.2s ease-in-out infinite}
+.hv-node.on{scale:1.35}
+.hv-node-dot{fill:#c2b1ff;transition:fill .3s ease}
+.hv-node-ring{opacity:0;transition:opacity .3s ease}
+.on .hv-node-dot{fill:#d9f99d}
+.on .hv-node-ring{opacity:1}
+.hero-caption{display:flex;justify-content:space-between;gap:8px;padding:0 12px 0 23px;color:#c9c5df;font:400 .69rem/1.6 var(--mono);letter-spacing:.02em;text-transform:uppercase}
+@keyframes hv-spin{to{transform:rotate(360deg)}}
+@keyframes hv-breathe{50%{transform:scale(1.06);opacity:.85}}
+@keyframes hv-pulse{50%{transform:scale(1.25)}}
+@keyframes hv-twinkle{50%{opacity:.25}}
+@keyframes hv-beat{15%{transform:scale(1.8)}30%,to{transform:scale(1)}}
+@keyframes hv-travel{from{transform:translate(var(--x),var(--y))}to{transform:translate(0,0)}}
+@keyframes hv-fade{15%,75%{opacity:1}}
+@keyframes hv-burst{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+@keyframes hv-appear{from{opacity:0}}
 
 /* the bar that wipes over the changing word: a strip of the background, with its own specks catching the light */
 .home .Mauliv-reveal .vr-bar{background:linear-gradient(62deg,color-mix(in srgb,var(--bar),#000 38%),var(--bar) 38%,var(--bar) 66%,color-mix(in srgb,var(--bar),#000 30%))}
@@ -26,14 +63,12 @@
 /* the headline breaks in the same place in every browser; on small phones it is free to wrap */
 @media(max-width:419px){.home .hero h1 br{display:none}}
 
-@media(max-width:1254px){.globe canvas{--words:radial-gradient(ellipse 470px 46% at 290px 47%,rgb(0 0 0/.34) 55%,#000 100%)}}
-/* narrow screens: the words fill the width, so the globe goes under them */
-@media(max-width:940px){
- .home .hero{min-height:0}
- .home .hero-inner{padding:48px 0 330px}
- .globe canvas{--words:linear-gradient(rgb(0 0 0/.4) 45%,#000 62%)}
-}
-@media(max-width:560px){.home .hero-inner{padding:42px 0 236px}}
+@media(max-width:1150px){.hero-visual{scale:.93}}
+/* narrow screens: the drawing goes under the words */
+@media(max-width:860px){.hero-visual{scale:none;width:min(100%,390px);justify-self:center}.hero-caption{padding:0 4px;font-size:.62rem}}
+@media(max-width:460px){.hero-visual{width:86%}.hero-caption{text-align:center}.hero-caption span{flex:1}}
+/* phones held sideways */
+@media(max-height:500px) and (orientation:landscape){.hero-visual{max-width:300px}}
 
 /* ---- Pilot ----
    It shares the footer's moving background (components/FooterBackground.tsx), which reaches up behind it.
@@ -46,4 +81,5 @@
 
 @media(prefers-reduced-motion:reduce){
  .home .vr-bar::before,.home .vr-bar::after{animation:none}
+ .hv *{animation:none!important;transition:none!important}
 }
