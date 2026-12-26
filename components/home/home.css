@@ -16,9 +16,6 @@
 /* the globe and the network behind the words, which dims where the text sits */
 .globe{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .globe canvas{position:absolute;inset:0;width:100%;height:100%;--words:radial-gradient(ellipse 470px 46% at calc(50% - 335px) 47%,rgb(0 0 0/.34) 55%,#000 100%);mask:var(--words)}
-/* the label on a box: pale while a person is looking, lime once they have answered */
-.globe-tag{position:absolute;left:0;top:0;opacity:0;padding:3px 8px;background:#e6e6ff;color:#101329;font:500 12px/1.5 var(--mono);white-space:nowrap;will-change:transform,opacity}
-.globe-tag[data-done]{background:var(--lime)}
 
 /* the bar that wipes over the changing word: a strip of the background, with its own specks catching the light */
 .home .Mauliv-reveal .vr-bar{background:linear-gradient(62deg,color-mix(in srgb,var(--bar),#000 38%),var(--bar) 38%,var(--bar) 66%,color-mix(in srgb,var(--bar),#000 30%))}
