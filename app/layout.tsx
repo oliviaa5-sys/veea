@@ -6,8 +6,8 @@ import "./globals.css";
 import "./square.css"; // Square, hard-edged look. Remove this line to go back to rounded corners and soft edges.
 
 export const metadata: Metadata = {
-  title: "VEEA \u2014 Human intelligence for better AI",
-  description: "Human-powered AI data services and a private VEEA work platform.",
+  title: "Mauliv \u2014 Human intelligence for better AI",
+  description: "Human-powered AI data services and a private Mauliv work platform.",
   icons: { icon: "/favicon.svg" },
 };
 

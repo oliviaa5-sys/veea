@@ -1,5 +1,5 @@
 export const faq=[
-["Where can I apply from?","VEEA currently accepts contributors living in the United States or Canada. Confirm your country carefully. It is locked to your account and email. If your location is unavailable, sign in again later to recheck availability."],
+["Where can I apply from?","Mauliv currently accepts contributors living in the United States or Canada. Confirm your country carefully. It is locked to your account and email. If your location is unavailable, sign in again later to recheck availability."],
 ["How do I apply for a project?","Browse opportunities, select Apply for a role and sign in. Add your personal details if you haven't yet, then select Apply for this role. The Applications tab on your home page tracks each step. Sample listings in this private pilot are for testing only."],
 ["What should I upload?","Upload a PDF resume up to 5 MB under Profile. Use your legal name, list your field and describe your relevant experience. Your screener checks these details for consistency. Never upload an ID as your resume."],
 ["How does identity verification work?","When a screener provides a Persona invitation, open it from Profile. Complete the ID check through Persona. Your screener must verify the result and review your profile before assigning work."],

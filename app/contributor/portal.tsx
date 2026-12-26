@@ -70,11 +70,11 @@ export default function Portal(props: Props) {
     <div className="pt">
       <header className="pt-mobilebar">
         <button aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}><Menu size={22} /></button>
-        <a className="pt-logo" href="/" aria-label="VEEA home"><LogoMark />VEEA<span>.</span></a>
+        <a className="pt-logo" href="/" aria-label="Mauliv home"><LogoMark />Mauliv<span>.</span></a>
       </header>
       {menu && <div className="pt-scrim" onClick={() => setMenu(false)} />}
       <aside className={menu ? "pt-side open" : "pt-side"} onKeyDown={(e) => { if (e.key === "Escape") setMenu(false); }}>
-        <a className="pt-logo" href="/" aria-label="VEEA home"><LogoMark light />VEEA<span>.</span></a>
+        <a className="pt-logo" href="/" aria-label="Mauliv home"><LogoMark light />Mauliv<span>.</span></a>
         <button className="pt-close" aria-label="Close menu" onClick={() => setMenu(false)}><X size={20} /></button>
         <small>Contributor workspace</small>
         <nav aria-label="Workspace">
@@ -85,7 +85,7 @@ export default function Portal(props: Props) {
           })}
         </nav>
         <div className="pt-side-foot">
-          <a href="/"><ArrowLeft size={17} /> VEEA website</a>
+          <a href="/"><ArrowLeft size={17} /> Mauliv website</a>
           <div><Avatar profile={data.profile} name={name} /><p title={identity.email}><strong>{name}</strong><small>{identity.email}</small></p><button aria-label="Sign out" title="Sign out" onClick={signOut}><LogOut size={17} /></button></div>
         </div>
       </aside>
@@ -131,7 +131,7 @@ function Home(props: Props & { tab: string }) {
   }
 
   return <>
-    <h1>{p.name ? <>Welcome back, {p.name.split(" ")[0]}</> : "Welcome to VEEA"}</h1>
+    <h1>{p.name ? <>Welcome back, {p.name.split(" ")[0]}</> : "Welcome to Mauliv"}</h1>
     <ProfileStatus profile={p} />
     <div className="pt-tabs" role="tablist" aria-label="Your work" onKeyDown={onTabKey}>
       {TABS.map((t) => <button key={t} id={"tab-" + t} role="tab" aria-selected={tab === t} aria-controls="work-panel" tabIndex={tab === t ? 0 : -1} onClick={() => go("Home/" + t)}>
@@ -361,7 +361,7 @@ function Earnings({ data }: Props) {
       .map((r) => r.map((v) => '"' + String(v ?? "").replace(/^[=+@-]/, "'$&").replace(/"/g, '""') + '"').join(",")).join("\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
     const a = document.createElement("a");
-    a.href = url; a.download = "veea-earnings.csv"; a.click();
+    a.href = url; a.download = "Mauliv-earnings.csv"; a.click();
     URL.revokeObjectURL(url);
   }
   return <>

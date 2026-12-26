@@ -1,7 +1,7 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
-export const metadata = {title:"Security | VEEA"};
+export const metadata = {title:"Security | Mauliv"};
 
 export default function Security(){
   return (

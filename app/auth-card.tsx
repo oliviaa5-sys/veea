@@ -26,7 +26,7 @@ export default function AuthCard({
 
   return (
     <>
-      <h1>{signup ? "Sign up for VEEA" : "Sign in to VEEA"}</h1>
+      <h1>{signup ? "Sign up for Mauliv" : "Sign in to Mauliv"}</h1>
       <form className="auth-form" onSubmit={submit}>
         <label>
           Email

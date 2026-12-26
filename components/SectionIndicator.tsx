@@ -6,7 +6,7 @@ const SECTIONS = [
   { id: "talent", label: "How it works" },
   { id: "faq", label: "FAQ" },
   { id: "services", label: "Our solutions" },
-  { id: "approach", label: "The VEEA approach" },
+  { id: "approach", label: "The Mauliv approach" },
   { id: "pilot", label: "Start with a pilot" },
 ];
 const IDLE_HIDE_MS = 5000;

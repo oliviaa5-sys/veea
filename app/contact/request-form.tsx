@@ -1,6 +1,6 @@
 "use client"
 import {useState,useRef,type FormEvent} from "react"
-import {X} from "lucide-react"
+import {Check,X} from "lucide-react"
 
 const SERVICES=["LLM evaluation & feedback","Multimodal annotation","Expert & scientific reasoning","Factuality & verification","Speech & audio evaluation","Quality assurance & auditing","Other"]
 
@@ -25,7 +25,7 @@ export default function RequestForm(){
   }catch{setError("We couldn’t confirm receipt. Check your connection and try again.")}
   finally{setBusy(false)}
  }
- if(done)return <section className="form-card thanks" role="status"><span className="tick">✓</span><h2>Request received</h2><p>Thank you for sharing your project. Your request is in VEEA’s inquiry inbox.</p><a className="btn btn-dark" href="/">Return to VEEA</a></section>
+ if(done)return <section className="form-card thanks" role="status"><span className="tick"><Check size={22} aria-hidden="true"/></span><h2>Request received</h2><p>Thank you for sharing your project. Your request is in Mauliv’s inquiry inbox.</p><a className="btn btn-dark" href="/">Return to Mauliv</a></section>
  return <form onSubmit={submit} className="form-card">
   <div className="form-row">
    <label className="field">Full name<input required name="name" autoComplete="name" maxLength={150}/></label>

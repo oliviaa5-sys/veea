@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import Nav from "@/components/Nav";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import SectionIndicator from "@/components/SectionIndicator";
-import VeeaReveal from "@/components/VeeaReveal";
+import MaulivReveal from "@/components/MaulivReveal";
 import HeroBackground from "@/components/home/HeroBackground";
-import HeroHands from "@/components/home/HeroHands";
+import HeroGlobe from "@/components/home/HeroGlobe";
 import "@/components/home/home.css";
 
 import Footer from "@/components/Footer";
@@ -59,7 +59,7 @@ const steps = [
   { title: "Deliver and iterate", body: "Return structured outputs with agreed quality measures and discuss improvements before expanding the engagement." },
 ];
 
-// Structured data so search engines understand who VEEA is and what it offers.
+// Structured data so search engines understand who Mauliv is and what it offers.
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -114,10 +114,10 @@ export default function Home() {
       <main id="main">
         <section className="hero" id="home">
           <HeroBackground />
-          <HeroHands />
+          <HeroGlobe />
           <div className="wrap hero-inner">
             <div>
-              <h1>Help build better AI with <VeeaReveal /></h1>
+              <h1>Help build better AI <br />with <MaulivReveal /></h1>
               <p>Review AI responses, evaluate images and video, or put your language and subject knowledge to work on remote projects.</p>
               <div className="actions">
                 <a className="btn btn-light" href="/opportunities">Browse opportunities</a>
@@ -142,12 +142,10 @@ export default function Home() {
               {services.map((s) => (
                 <article className="service" key={s.title}>
                   <div className="service-icon"><svg viewBox="0 0 24 24">{s.icon}</svg></div>
-                  <div className="service-text">
-                    <h3>{s.title}</h3>
-                    <p>{s.body}</p>
-                    <div className="tags">
-                      {s.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
-                    </div>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                  <div className="tags">
+                    {s.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
                   </div>
                 </article>
               ))}
@@ -158,7 +156,7 @@ export default function Home() {
         <section className="section approach" id="approach">
           <div className="wrap approach-grid">
             <div className="approach-intro">
-              <Eyebrow>The VEEA approach</Eyebrow>
+              <Eyebrow>The Mauliv approach</Eyebrow>
               <h2>Quality is a process, not a promise.</h2>
               <p>Our proposed delivery framework is built around clear requirements, contributor qualification, measurable acceptance criteria and transparent feedback.</p>
             </div>

@@ -3,7 +3,7 @@ import Footer from "@/components/Footer"
 import {seed} from "../data"
 import Board from "./board"
 
-export const metadata = {title:"Contributor opportunities | VEEA"}
+export const metadata = {title:"Contributor opportunities | Mauliv"}
 
 export default function Page(){
   const jobs = seed().projects.filter(p=>p.status==="Open")

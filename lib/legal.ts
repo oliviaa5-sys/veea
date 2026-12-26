@@ -7,13 +7,13 @@ export type LegalSection = { id: string; title: string; body: (string | string[]
 
 export const TERMS: LegalSection[] = [
   { id: "agreement", title: "Your agreement with us", body: [
-    "By visiting this site, creating an account or doing project work, you agree to these terms and to our Privacy Policy. If you don't agree, please don't use VEEA.",
-    "If you use VEEA for a company, you confirm that you can accept these terms on its behalf. “You” then means that company too.",
+    "By visiting this site, creating an account or doing project work, you agree to these terms and to our Privacy Policy. If you don't agree, please don't use Mauliv.",
+    "If you use Mauliv for a company, you confirm that you can accept these terms on its behalf. “You” then means that company too.",
     "Some projects come with their own contract, instructions or confidentiality agreement. If a signed project contract conflicts with these terms, the contract applies to that project.",
   ] },
-  { id: "eligibility", title: "Who can use VEEA", body: [
+  { id: "eligibility", title: "Who can use Mauliv", body: [
     "You must be at least 18 years old and legally able to enter a contract. Contributors must live in a country where we currently accept applications and be allowed to do paid work there.",
-    "You may not use VEEA if sanctions or export laws that apply to you or to us prohibit it.",
+    "You may not use Mauliv if sanctions or export laws that apply to you or to us prohibit it.",
   ] },
   { id: "account", title: "Your account", body: [
     "Give us accurate information and keep it current. Each person may hold one account, and it can't be shared, sold or transferred.",
@@ -21,12 +21,12 @@ export const TERMS: LegalSection[] = [
   ] },
   { id: "verification", title: "Profile and verification", body: [
     "Before we assign work we may check your identity, location, resume and experience. An outside identity provider may run part of this check under its own terms.",
-    "False details, borrowed credentials, or having someone else take an assessment or interview for you can lead to rejection or removal from VEEA.",
+    "False details, borrowed credentials, or having someone else take an assessment or interview for you can lead to rejection or removal from Mauliv.",
   ] },
   { id: "work", title: "Applications, offers and contracts", body: [
     "A listing is an invitation to apply. Applying, passing an assessment or completing your profile does not guarantee work.",
     "An offer sets out the rate, expected hours and any project conditions. A contract starts only when you accept the offer. You're free to decline.",
-    "Unless a contract says otherwise, contributors work as independent contractors, not as employees, partners or agents of VEEA. You decide when and how you work, within the project's deadlines and quality requirements.",
+    "Unless a contract says otherwise, contributors work as independent contractors, not as employees, partners or agents of Mauliv. You decide when and how you work, within the project's deadlines and quality requirements.",
   ] },
   { id: "quality", title: "Doing project work", body: [
     "Follow the project instructions and use your own judgment. In particular:",
@@ -47,9 +47,9 @@ export const TERMS: LegalSection[] = [
     "This duty continues after the project or your account ends. It doesn't cover information that is already public through no fault of yours, or that the law requires you to disclose.",
   ] },
   { id: "ownership", title: "Who owns what", body: [
-    "VEEA and its licensors own this site, the workspace, our assessments and our brand. We give you a limited, personal right to use them as these terms allow.",
-    "Unless your contract says otherwise, you assign the rights in project work to VEEA or its client once you have been paid for it. You keep the rights in anything you made before or outside the project.",
-    "Your profile, resume and messages stay yours. You let us use them to run VEEA, assess your applications and match you with projects.",
+    "Mauliv and its licensors own this site, the workspace, our assessments and our brand. We give you a limited, personal right to use them as these terms allow.",
+    "Unless your contract says otherwise, you assign the rights in project work to Mauliv or its client once you have been paid for it. You keep the rights in anything you made before or outside the project.",
+    "Your profile, resume and messages stay yours. You let us use them to run Mauliv, assess your applications and match you with projects.",
   ] },
   { id: "acceptable-use", title: "Acceptable use", body: [
     "Please don't:",
@@ -57,16 +57,16 @@ export const TERMS: LegalSection[] = [
       "break the law, infringe someone's rights, or harass or deceive others;",
       "scrape the site, probe its security or try to get around access controls;",
       "upload malware or content you have no right to share;",
-      "use VEEA material to build a competing dataset or service;",
+      "use Mauliv material to build a competing dataset or service;",
       "publish or share assessment questions or answers.",
     ],
     "If you find a security problem, report it to us privately and give us a fair chance to fix it.",
   ] },
   { id: "third-parties", title: "Other services", body: [
-    "VEEA may link to or rely on services we don't control, such as identity checks, hosting and payment providers. Their own terms and privacy policies apply when you use them.",
+    "Mauliv may link to or rely on services we don't control, such as identity checks, hosting and payment providers. Their own terms and privacy policies apply when you use them.",
   ] },
   { id: "ending", title: "Suspension and closing your account", body: [
-    "You can stop using VEEA or ask us to close your account at any time. We may suspend or close an account that breaks these terms, puts others at risk or has been inactive for a long time.",
+    "You can stop using Mauliv or ask us to close your account at any time. We may suspend or close an account that breaks these terms, puts others at risk or has been inactive for a long time.",
     "Closing an account doesn't cancel payment owed for approved work, or duties that are meant to last, such as confidentiality.",
   ] },
   { id: "disclaimers", title: "Disclaimers", body: [
@@ -74,25 +74,25 @@ export const TERMS: LegalSection[] = [
     "Articles and examples on this site are general information, not professional advice.",
   ] },
   { id: "liability", title: "Limits on liability", body: [
-    "As far as the law allows, VEEA isn't liable for indirect or consequential losses, or for lost profits, data or opportunities. Our total liability for claims about these terms is limited to the greater of what we paid or owed you in the previous 12 months and US$100.",
+    "As far as the law allows, Mauliv isn't liable for indirect or consequential losses, or for lost profits, data or opportunities. Our total liability for claims about these terms is limited to the greater of what we paid or owed you in the previous 12 months and US$100.",
     "Nothing in these terms limits liability that can't legally be limited, including liability for fraud, or takes away rights you have as a consumer or worker under local law.",
   ] },
   { id: "indemnity", title: "Claims caused by your actions", body: [
-    "If someone brings a claim against VEEA because you broke these terms, misused project material or infringed their rights, you agree to cover the reasonable losses and costs that result, as far as the law allows.",
+    "If someone brings a claim against Mauliv because you broke these terms, misused project material or infringed their rights, you agree to cover the reasonable losses and costs that result, as far as the law allows.",
   ] },
   { id: "disputes", title: "Disputes and governing law", body: [
     "Talk to us first. Most problems can be settled quickly, and both sides agree to try in good faith for 30 days before starting a formal claim.",
-    "The laws of the place where VEEA is established govern these terms, and its courts will hear any dispute, unless the law where you live gives you the right to use your own.",
+    "The laws of the place where Mauliv is established govern these terms, and its courts will hear any dispute, unless the law where you live gives you the right to use your own.",
   ] },
   { id: "changes", title: "Changes to these terms", body: [
-    "We may update these terms as VEEA develops. We'll change the date at the top and give reasonable notice of any important change. If you keep using VEEA after a change takes effect, you accept the new terms.",
+    "We may update these terms as Mauliv develops. We'll change the date at the top and give reasonable notice of any important change. If you keep using Mauliv after a change takes effect, you accept the new terms.",
     "If a court finds one part of these terms unenforceable, the rest still applies.",
   ] },
 ];
 
 export const PRIVACY: LegalSection[] = [
   { id: "scope", title: "What this policy covers", body: [
-    "VEEA decides how and why the personal information described here is used. When we handle data inside a client's project, that client's instructions and our contract with them may apply instead.",
+    "Mauliv decides how and why the personal information described here is used. When we handle data inside a client's project, that client's instructions and our contract with them may apply instead.",
   ] },
   { id: "collect", title: "Information we collect", body: [
     "Information you give us:",
@@ -119,7 +119,7 @@ export const PRIVACY: LegalSection[] = [
       "match you with projects and manage applications, offers and contracts;",
       "review quality, pay you and keep required records;",
       "answer questions and support requests;",
-      "prevent fraud, fix problems and improve VEEA;",
+      "prevent fraud, fix problems and improve Mauliv;",
       "meet legal obligations.",
     ],
     "Depending on where you live, our legal grounds are performing our contract with you, our legitimate interests in running a safe and reliable service, your consent, and legal requirements.",
@@ -134,7 +134,7 @@ export const PRIVACY: LegalSection[] = [
       "**service providers** that host, secure, verify, pay or support on our behalf;",
       "**clients**, who may see your work, relevant experience and ratings for their project;",
       "**advisers and authorities**, where the law requires it or to protect someone's rights or safety;",
-      "**a new owner**, if VEEA is involved in a merger, sale or reorganization.",
+      "**a new owner**, if Mauliv is involved in a merger, sale or reorganization.",
     ],
   ] },
   { id: "cookies", title: "Cookies and browser storage", body: [
@@ -147,7 +147,7 @@ export const PRIVACY: LegalSection[] = [
     "We use technical and organizational safeguards, including encrypted connections and limits on who can see contributor records. No system is completely secure, so use a strong sign-in method and tell us quickly if something looks wrong.",
   ] },
   { id: "transfers", title: "International transfers", body: [
-    "VEEA and its providers may process information in countries other than yours, where privacy laws may differ. When the law requires it, we use recognized safeguards such as standard contractual clauses.",
+    "Mauliv and its providers may process information in countries other than yours, where privacy laws may differ. When the law requires it, we use recognized safeguards such as standard contractual clauses.",
   ] },
   { id: "rights", title: "Your rights and choices", body: [
     "You can edit most of your details at any time under Profile in the workspace. Depending on where you live, you may also have the right to:",
@@ -162,7 +162,7 @@ export const PRIVACY: LegalSection[] = [
     "To use any of these rights, contact us. We may need to confirm your identity first. We won't treat you unfairly for making a request.",
   ] },
   { id: "children", title: "Children", body: [
-    "VEEA is for people aged 18 and over. We don't knowingly collect information from children. If you believe a child has given us information, tell us and we'll delete it.",
+    "Mauliv is for people aged 18 and over. We don't knowingly collect information from children. If you believe a child has given us information, tell us and we'll delete it.",
   ] },
   { id: "updates", title: "Changes to this policy", body: [
     "We'll update this page when our practices change and revise the date at the top. If a change is important, we'll tell you on the site or by email before it takes effect.",

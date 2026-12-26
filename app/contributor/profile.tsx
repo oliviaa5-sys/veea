@@ -94,7 +94,7 @@ const TABS: Tab[] = [
     { title: "Equipment", fields: [{ name: "equipment", label: "What you have", type: "checks", wide: true, options: ["Windows computer", "Mac", "Android phone", "iPhone", "Headphones", "Good microphone"] }] },
   ] },
   { id: "communications", label: "Communications", title: "Communications", note: "Choose what we contact you about.", groups: [
-    { title: "Email", custom: "always", fields: [{ name: "notify", label: "Email me about", type: "switches", wide: true, fallback: "New roles that match my profile, Steps I haven't finished", options: ["New roles that match my profile", "Steps I haven't finished", "VEEA news and guides"] }] },
+    { title: "Email", custom: "always", fields: [{ name: "notify", label: "Email me about", type: "switches", wide: true, fallback: "New roles that match my profile, Steps I haven't finished", options: ["New roles that match my profile", "Steps I haven't finished", "Mauliv news and guides"] }] },
     { title: "Urgent messages", note: "For example, a deadline that changes at short notice.", fields: [{ name: "urgent", label: "Reach me by", type: "select", options: ["Email", "Phone call", "Text message"] }] },
   ] },
   { id: "account", label: "Account", title: "Account", note: "Your photo, verification, payouts and sign-in.", groups: [
