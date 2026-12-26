@@ -73,7 +73,7 @@ The hero is in `components/home/`. The footer gradient is on every page; on the 
 
 | To change | Edit |
 | --- | --- |
-| The globe: size, position, which part of the world faces the visitor, how far it turns, speed, how much it follows the mouse | `GLOBE`, `SPEED` and `MOUSE` at the top of `HeroGlobe.tsx` |
+| The hexagon drawing: how far it tilts and how softly it follows the mouse, the points and their names | `TILT`, `SHIFT`, `GLIDE`, `NODES` and `SPARKS` at the top of `HeroVisual.tsx`. Its other movement is in `home.css`, in the rules that start with `.hv` |
 | Colour and glitter of the bar that wipes over the changing word | `--bar` and `--bar-glitter` in `home.css`. Timing is at the top of `components/MaulivReveal.tsx` |
 | Hero background: grain, glitter, speed, colours | The top of `HeroBackground.tsx` |
 | Pilot and footer gradient: sharpness, grain, colours | The top of `components/FooterBackground.tsx` |

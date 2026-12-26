@@ -5,7 +5,7 @@ import AnnouncementBanner from "@/components/AnnouncementBanner";
 import SectionIndicator from "@/components/SectionIndicator";
 import MaulivReveal from "@/components/MaulivReveal";
 import HeroBackground from "@/components/home/HeroBackground";
-import HeroGlobe from "@/components/home/HeroGlobe";
+import HeroVisual from "@/components/home/HeroVisual";
 import "@/components/home/home.css";
 
 import Footer from "@/components/Footer";
@@ -114,7 +114,6 @@ export default function Home() {
       <main id="main">
         <section className="hero" id="home">
           <HeroBackground />
-          <HeroGlobe />
           <div className="wrap hero-inner">
             <div>
               <h1>Help build better AI <br />with <MaulivReveal /></h1>
@@ -123,6 +122,7 @@ export default function Home() {
                 <a className="btn btn-light" href="/opportunities">Browse opportunities</a>
               </div>
             </div>
+            <HeroVisual />
           </div>
         </section>
 

@@ -38,5 +38,6 @@ body :is(.btn,.button){border:1px solid var(--edge);transition:background .15s,c
 .corporate .btn.sign:hover{background:#b9a9ff;color:var(--night);border-color:var(--night)}
 .corporate .btn-secondary:hover,body .button.secondary:hover:not(:disabled,[aria-disabled=true]){background:var(--edge);color:white}
 .corporate .btn-secondary,body .button.secondary,body .pt .button.secondary{border-color:var(--edge)}
+.hv rect{rx:0}
 .corporate :is(.hero,.pilot) .btn-light{border-color:#d9f99d}
 .corporate :is(.hero,.pilot) .btn-light:hover{background:transparent;color:#d9f99d}
