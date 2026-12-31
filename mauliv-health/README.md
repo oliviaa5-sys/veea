@@ -29,7 +29,7 @@ npm run start
 | `components/Announce.tsx` | Announcement bar, switched off for now. To bring it back, uncomment its two lines in `app/page.tsx` |
 | `lib/site.ts` | The address behind both "About us" links: the company page on the main site |
 | `components/FooterBackground.tsx` | The slow indigo gradient behind the footer, same as the main site |
-| `components/globe-map.ts` | The globe's land, as an even grid of triangles, with Africa marked as the place signals land (Natural Earth, public domain) |
+| `components/globe-map.ts` | The globe's land, as an even grid of triangles, with Africa marked so signals can favour it (Natural Earth, public domain) |
 
 ## Styling
 
