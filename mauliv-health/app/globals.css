@@ -1,0 +1,252 @@
+/* Mauliv Health. The type scale, spacing, colours and breakpoints are copied from the main Mauliv site
+   (../app/globals.css, ../app/square.css and ../components/home/home.css), so the two read as one brand.
+   If a size changes there, change it here too: this app deploys on its own and cannot import those files. */
+
+:root {
+  --sans: var(--font-geist-sans), Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: var(--font-geist-serif-regular), "Times New Roman", serif;
+  --mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 85px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-synthesis: none; }
+html, body { margin: 0; padding: 0; }
+body { background: #fafafc; }
+
+.health {
+  --ink: #15182e;
+  --ink-soft: #3b3f57;
+  --muted: #5d6177;
+  --paper: #fafafc;
+  --line: #e2e3e8;
+  --night: #101329;
+  --violet: #b9a9ff;
+  --accent: #4e3bc5;
+  --lime: #d9f99d;
+  --edge: #15182e;   /* outlines and dividers */
+  --curve: 0;        /* 0 is square, 1 is rounded */
+  --round: 20px;
+  --max: 1190px;
+
+  /* ---- Type scale ---- */
+  --t-hero: clamp(2.7rem, 4.9vw, 4.3rem);
+  --t-section: clamp(1.85rem, 3vw, 2.65rem);
+  --t-title: 1.125rem; /* card titles */
+  --t-lead: 1.125rem;  /* the paragraph beside or under a section heading */
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.health *, .health *::before, .health *::after { box-sizing: border-box; }
+.health a { color: inherit; text-decoration: none; }
+.health button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+.health button, .health a { touch-action: manipulation; }
+.health svg { max-width: 100%; flex-shrink: 0; }
+.health :focus-visible { outline: 3px solid #8168ff; outline-offset: 4px; }
+
+/* ---- Type: serif for headlines, sans for everything you read or click, mono for small labels ---- */
+.health h1, .health h2, .health h3, .health p { margin: 0; }
+.health h1, .health h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.018em; line-height: 1.12; text-wrap: balance; overflow-wrap: break-word; }
+.health h1 { font-size: var(--t-hero); line-height: 1.08; }
+.health h2 { font-size: var(--t-section); }
+.health h3 { font-size: var(--t-title); font-weight: 500; letter-spacing: -.012em; line-height: 1.35; overflow-wrap: break-word; }
+.health p { color: var(--muted); }
+.health main p { line-height: 1.65; }
+.health main p.lead { color: var(--ink-soft); font-size: var(--t-lead); line-height: 1.6; max-width: 60ch; }
+.health .eyebrow {
+  display: flex; align-items: center; gap: 9px; margin-bottom: 16px;
+  font-family: var(--mono); font-size: .8rem; font-weight: 400; letter-spacing: .02em; text-transform: uppercase; color: var(--accent);
+}
+
+.health .wrap { width: min(var(--max), calc(100% - 64px)); margin: auto; }
+.health .skip { position: absolute; left: 10px; top: -60px; background: #fff; padding: 10px; z-index: 100; }
+.health .skip:focus-visible { top: 10px; }
+
+/* ---- Buttons: square, and they swap colours on hover ---- */
+.health .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 13px 21px; border: 1px solid var(--edge); border-radius: calc(9px * var(--curve));
+  font-size: .91rem; font-weight: 500; line-height: 1.4; white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+.health .btn-dark { background: var(--night); color: #fff; }
+.health .btn-dark:hover { background: var(--lime); color: var(--ink); }
+.health .btn-light { background: var(--lime); color: var(--night); border-color: var(--lime); }
+.health .btn-light:hover { background: transparent; color: var(--lime); }
+.health .btn-ghost { color: #fff; border-color: #fff; }
+.health .btn-ghost:hover { background: #fff; color: var(--night); }
+
+/* ---- Announcement bar ---- */
+.health .announce {
+  position: relative; z-index: 30; display: flex; align-items: center; justify-content: center;
+  height: 40px; padding: 0 44px; overflow: hidden; font-size: .86rem;
+  background: rgba(250, 250, 252, .96); -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--edge);
+}
+.health .announce-inner { display: inline-flex; align-items: center; gap: 14px; line-height: 1; white-space: nowrap; letter-spacing: .02em; font-weight: 500; }
+.health .announce-static { color: #6650e1; }
+.health .announce-sep { display: inline-block; width: 1px; height: 14px; background: rgba(21, 24, 46, .3); }
+.health .announce-close { position: absolute; top: 0; right: 6px; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; color: var(--muted); transition: color .15s; }
+.health .announce-close:hover { color: var(--ink); }
+
+/* ---- Header: logo left, links centred, button right ---- */
+.health .nav { position: sticky; top: 0; z-index: 20; background: rgba(250, 250, 252, .96); -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); border-bottom: 1px solid var(--edge); }
+.health .navinner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 56px; }
+.health .logo { display: inline-flex; align-items: center; gap: 9px; font-size: 1.55rem; font-weight: 850; letter-spacing: -.075em; line-height: 1; white-space: nowrap; }
+.health .logo .dot { color: #6650e1; margin-left: -8px; }
+.health .logomark { width: 29px; height: 29px; display: block; }
+.health .navlinks { display: flex; flex: 1; align-items: center; justify-content: center; gap: 34px; font-size: .9rem; font-weight: 500; }
+.health .navlinks > a { display: flex; align-items: center; height: 40px; opacity: .82; }
+.health .navlinks > a:hover { color: var(--accent); opacity: 1; }
+.health .btn.sign { padding: 8px 17px; font-size: .86rem; }
+.health .btn.sign:hover { background: var(--violet); color: var(--night); border-color: var(--night); }
+.health .menu { display: none; }
+
+/* ---- Hero ---- */
+.health .hero {
+  position: relative; isolation: isolate; display: grid; overflow: hidden; color: #fff;
+  min-height: clamp(540px, calc(88svh - 97px), 650px);
+  background: linear-gradient(62deg, #010103 14%, #06070f 34%, #101329 52%, #06070f 66%, #010103 84%);
+}
+/* Two layers behind the words: the starry background (HeroBackground.tsx) and the globe (HeroGlobe.tsx),
+   which is masked so it fades out under the text. */
+.health .night { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; display: block; }
+.health .globe { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.health .globe canvas {
+  --words: radial-gradient(ellipse 470px 46% at calc(50% - 300px) 48%, rgb(0 0 0 / .34) 55%, #000 100%);
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask: var(--words); mask: var(--words);
+}
+/* The main site's hero is as tall as the square drawing in its right column plus a caption line.
+   The same sum here keeps both heroes the same height at every desktop width. */
+.health .hero-inner {
+  display: grid; grid-template-columns: 1.06fr .94fr; align-items: center; gap: 26px;
+  min-height: max(565px, calc((min(var(--max), 100vw - 64px) - 26px) * .47 + 126px));
+  margin-block: 0; padding: 54px 0;
+}
+.health .hero .eyebrow { color: var(--violet); }
+.health .hero h1 em { font-style: normal; color: var(--violet); }
+.health .hero p { color: #e6e6f1; max-width: 560px; font-size: 1.12rem; margin-top: 26px; }
+.health .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+/* ---- Sections ---- */
+.health .section { padding: 100px 0; }
+.health .section + .section { border-top: 1px solid var(--edge); }
+.health .section-head { display: grid; grid-template-columns: 1fr .65fr; gap: 65px; align-items: baseline; margin-bottom: 42px; }
+
+/* focus cards */
+.health .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.health .card { display: flex; flex-direction: column; min-height: 310px; padding: 30px; background: #fff; border: 1px solid var(--edge); border-radius: calc(var(--round) * var(--curve)); }
+.health .card-icon { display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 26px; background: #eeebff; color: var(--accent); border-radius: calc(13px * var(--curve)); }
+.health .card-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.health .card h3 { margin-bottom: 12px; }
+.health .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 20px; }
+.health .tag { padding: 5px 8px; background: #f2f1f8; color: #4b4a66; border-radius: calc(4px * var(--curve)); font-family: var(--mono); font-size: .76rem; }
+
+/* research: a short intro beside a list of questions that open */
+.health .research { background: #eae9f4; }
+.health .research-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 55px; align-items: start; }
+.health .research-intro p { max-width: 400px; margin-top: 22px; }
+.health details { border-top: 1px solid var(--edge); }
+.health summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; cursor: pointer; list-style: none; font-size: 1.05rem; font-weight: 450; }
+.health summary::-webkit-details-marker { display: none; }
+.health summary::after {
+  content: ""; flex: none; width: 13px; height: 13px; color: var(--accent); transition: background-size .2s;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+}
+.health details[open] summary::after { background-size: 100% 1.5px, 1.5px 0; }
+.health details p { max-width: 62ch; padding: 0 30px 22px 0; }
+
+/* about */
+.health .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
+.health .about-grid h2 em { font-style: normal; color: var(--accent); }
+.health .about-body p + p { margin-top: 18px; }
+.health .about-body .btn { margin-top: 32px; }
+
+/* ---- Footer ---- */
+.health .footer { position: relative; isolation: isolate; padding: 45px 0 25px; color: #fff; background: linear-gradient(118deg, #101329 10%, #2b2562 60%, #1a1a40); }
+/* the slow indigo gradient behind it (FooterBackground.tsx); the plain gradient above shows until it draws */
+.health .silk { position: absolute; left: 0; bottom: 0; z-index: -1; width: 100%; height: 100%; display: block; opacity: 0; }
+.health .silk[data-ready] { opacity: 1; }
+.health .footer .logo .dot { color: var(--violet); }
+.health .footer-top { display: flex; justify-content: space-between; align-items: flex-end; align-items: last baseline; gap: 30px; }
+.health .footer p { margin-top: 12px; color: #dfdfec; font-size: .88rem; }
+.health .footer-links { display: flex; flex-wrap: wrap; gap: 24px; color: #dfdfec; font-size: .88rem; }
+.health .footer-links a:hover { color: var(--violet); }
+.health .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px; margin-top: 36px; padding-top: 20px; border-top: 1px solid rgb(185 169 255 / .22); color: #dfdfec; font-size: .84rem; }
+
+/* ---- Breakpoints, the same ones as the main site ---- */
+
+/* lines the first label up with the content beside it */
+@media (min-width: 701px) {
+  .health :is(.research-grid, .about-grid) > :first-child { margin-top: -4px; }
+}
+@media (max-width: 1254px) {
+  .health .globe canvas { --words: radial-gradient(ellipse 470px 46% at 280px 47%, rgb(0 0 0 / .34) 55%, #000 100%); }
+}
+@media (min-width: 941px) and (max-width: 1100px) {
+  .health .navinner { gap: 12px; }
+  .health .navlinks { gap: 20px; font-size: 14px; }
+  .health .btn.sign { padding: 9px 16px; font-size: 14px; }
+}
+@media (max-width: 950px) {
+  .health .section { padding: 75px 0; }
+  .health .section-head, .health .about-grid { gap: 35px; }
+  .health .cards { grid-template-columns: repeat(2, 1fr); }
+  .health .card:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; } /* three cards in two columns: the last takes the full row */
+}
+@media (max-width: 940px) {
+  /* the links fold into a menu */
+  .health .navinner { gap: 10px; }
+  .health .sign { margin-left: auto; }
+  .health .menu { order: 3; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; padding: 0; }
+  .health .navlinks {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px;
+    max-height: calc(100dvh - 80px); overflow-y: auto; padding: 12px 24px 22px; background: var(--paper); border-bottom: 1px solid var(--edge);
+  }
+  .health .navlinks.open { display: flex; }
+  .health .navlinks > a { height: auto; padding: 12px 0; font-size: 1rem; border-bottom: 1px solid var(--line); }
+
+  /* the globe moves under the words, so the text keeps clear space below it */
+  .health .hero-inner { grid-template-columns: 1fr; align-items: start; min-height: 0; padding: 54px 0 320px; }
+  .health .globe canvas { --words: linear-gradient(rgb(0 0 0 / .42) 44%, #000 62%); }
+}
+@media (max-width: 700px) {
+  .health .wrap { width: calc(100% - 36px); }
+  .health .btn { min-height: 46px; }
+  .health .navinner { gap: 6px; min-height: 66px; }
+  .health .logo { gap: 5px; }
+  .health .logo .dot { margin-left: -5px; }
+  .health .logomark { width: 24px; }
+  .health .navlinks { padding: 8px 18px 20px; }
+
+  .health .hero-inner { padding: 42px 0 256px; }
+  .health .hero p { font-size: 1rem; }
+  .health .actions { margin-top: 24px; }
+  .health .actions .btn { width: 100%; white-space: normal; }
+
+  .health .section { padding: 62px 0; }
+  .health .section-head, .health .about-grid { grid-template-columns: 1fr; gap: 26px; }
+  .health .research-grid { grid-template-columns: 1fr; gap: 20px; }
+  .health .section-head { margin-bottom: 26px; }
+  .health .cards { grid-template-columns: 1fr; }
+  .health .card { min-height: 0; padding: 25px; }
+  .health .card-icon { margin-bottom: 20px; }
+
+  .health .footer-top, .health .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .health .footer-top { gap: 24px; }
+  .health .footer-links { gap: 4px 22px; }
+  .health .footer-links a { padding: 10px 0; }
+  .health .footer-bottom { gap: 8px; }
+}
+@media (max-width: 380px) {
+  .health .wrap { width: calc(100% - 28px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .health *, .health *::before, .health *::after { transition: none !important; animation: none !important; }
+}
