@@ -11,7 +11,7 @@ Needs Node.js 22.13 or newer.
 ```sh
 cd mauliv-health
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:3001 (the main site uses 3000, so both can run at once)
 npm run build
 npm run start
 ```
@@ -24,12 +24,12 @@ npm run start
 | `app/layout.tsx` | Fonts (Geist) and page metadata |
 | `app/globals.css` | The brand system, copied from the main site and scoped to `.health` |
 | `components/Nav.tsx`, `Footer.tsx`, `Logo.tsx` | Header, footer and the Mauliv mark |
-| `components/HeroGlobe.tsx` | The hero globe (WebGL): reviewers on a globe teaching a model, with signals flying between them. Settings are at the top of the file |
+| `components/HeroGlobe.tsx` | The hero globe (WebGL), facing Africa, with signals flying between it and the network behind the headline. Settings, such as which way it faces, are at the top of the file |
 | `components/HeroBackground.tsx`, `lib/shader.ts` | The starry "midnight fold" background behind the hero |
 | `components/Announce.tsx` | Announcement bar, switched off for now. To bring it back, uncomment its two lines in `app/page.tsx` |
 | `lib/site.ts` | The address behind both "About us" links: the company page on the main site |
 | `components/FooterBackground.tsx` | The slow indigo gradient behind the footer, same as the main site |
-| `components/globe-map.ts` | Which globe points are land / US / Canada (Natural Earth, public domain) |
+| `components/globe-map.ts` | The globe's land, as an even grid of triangles, with Africa marked as the place signals land (Natural Earth, public domain) |
 
 ## Styling
 

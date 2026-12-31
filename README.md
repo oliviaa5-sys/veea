@@ -32,6 +32,8 @@ Both sites deploy from this repo as two Vercel projects, each with its own Root 
 3. Deploy. It gets its own free `*.vercel.app` URL.
 4. To go live on `mauliv.com`: in that project's **Settings -> Domains**, add `mauliv.com` (and `www.mauliv.com`), then add the DNS records Vercel shows at your registrar. Vercel issues the SSL certificate automatically once DNS resolves.
 
+"For businesses" in the work platform's header links to `https://mauliv.com` (and to `localhost:3001` in development). The address is in `lib/site.ts`.
+
 You can't get `work.veea-three.vercel.app`: Vercel issues no certificate for a third-level name under `vercel.app`, so each project keeps one two-level `*.vercel.app`. The real addresses are the custom domains; the `*.vercel.app` names are only fallbacks.
 
 Set `NEXT_PUBLIC_SITE_URL` on the work-platform project to `https://work.mauliv.com` so canonical links and structured data use the real address.
