@@ -4,6 +4,38 @@ Mauliv is an AI data services company: people review AI answers, label data and 
 
 **Current state:** the interface is complete enough to click through. There is no authentication and no database connected, so nothing is stored. See [What is real and what is a placeholder](#what-is-real-and-what-is-a-placeholder).
 
+## Repository layout
+
+This repository holds **two separate sites**, deployed as two Vercel projects from this one repo:
+
+| Folder | Site | Domain | Vercel project |
+| --- | --- | --- | --- |
+| repo root | The work platform (this app): public site, contributor workspace, operations | `work.mauliv.com` | existing (`veea-three`) |
+| `mauliv-health/` | Mauliv Health marketing site (standalone Next.js app) | `mauliv.com` (DNS pending) | new, Root Directory `mauliv-health` |
+
+The two apps share no code. The health app copies the brand (fonts, colours, the square look) so it can deploy on its own. See `mauliv-health/README.md` to run it.
+
+## Deployment (two sites)
+
+Both sites deploy from this repo as two Vercel projects, each with its own Root Directory (Vercel supports connecting multiple projects to one repository).
+
+**Work platform (already live):**
+
+- Vercel project `veea-three`, Root Directory = repo root (unchanged).
+- Domains: `work.mauliv.com` (custom) and `veea-three.vercel.app` (free fallback).
+- Nothing about this project changes.
+
+**Health site (to set up):**
+
+1. In Vercel, create a new project and import this same GitHub repo.
+2. Set **Root Directory** to `mauliv-health`.
+3. Deploy. It gets its own free `*.vercel.app` URL.
+4. To go live on `mauliv.com`: in that project's **Settings -> Domains**, add `mauliv.com` (and `www.mauliv.com`), then add the DNS records Vercel shows at your registrar. Vercel issues the SSL certificate automatically once DNS resolves.
+
+You can't get `work.veea-three.vercel.app`: Vercel issues no certificate for a third-level name under `vercel.app`, so each project keeps one two-level `*.vercel.app`. The real addresses are the custom domains; the `*.vercel.app` names are only fallbacks.
+
+Set `NEXT_PUBLIC_SITE_URL` on the work-platform project to `https://work.mauliv.com` so canonical links and structured data use the real address.
+
 ## Quick start
 
 Needs Node.js 22.13 or newer.
@@ -16,7 +48,7 @@ npm run start    # serve the production build
 npm run lint
 ```
 
-The site deploys to Vercel as a standard Next.js app. No special build settings are needed.
+This app (the work platform) deploys to Vercel from the repo root. See [Deployment (two sites)](#deployment-two-sites) below for the health site and the domain setup.
 
 | Variable | Needed | Purpose |
 | --- | --- | --- |
