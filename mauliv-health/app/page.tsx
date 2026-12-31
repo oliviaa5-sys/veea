@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Nav from "@/components/Nav";
+import { COMPANY_URL } from "@/lib/site";
 import Footer from "@/components/Footer";
 // import Announce from "@/components/Announce"; // announcement bar, off for now. To bring it back, uncomment this and <Announce /> below
 import HeroBackground from "@/components/HeroBackground";
@@ -63,7 +64,7 @@ export default function Home() {
               <p>Mauliv is a healthcare intelligence and medical research technology company building tools to study how disease patterns vary across communities.</p>
               <div className="actions">
                 <a className="btn btn-light" href="#research">Explore our research</a>
-                <a className="btn btn-ghost" href="#about">About Mauliv</a>
+                <a className="btn btn-ghost" href={COMPANY_URL}>About Mauliv</a>
               </div>
             </div>
           </div>

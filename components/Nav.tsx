@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { HEALTH_URL } from "@/lib/site";
 import { LogoMark } from "./Logo";
 
 export default function Nav({showBusiness=true}:{showBusiness?:boolean}) {
@@ -88,7 +89,7 @@ export default function Nav({showBusiness=true}:{showBusiness?:boolean}) {
             </div>
           </details>
           <a href="/faq" aria-current={here("/faq")} onClick={close}>Contributor FAQ</a>
-          {showBusiness&&<a href="/#services" onClick={close}>For businesses</a>}
+          {showBusiness&&<a href={HEALTH_URL} onClick={close}>For businesses</a>}
         </nav>
         <a className="btn btn-dark sign" href="/contributor">Contributor sign in</a>
       </div>

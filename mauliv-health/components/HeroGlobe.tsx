@@ -1,17 +1,20 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { HOME, LAND, POINTS } from "./globe-map";
+import { JOIN, LAND } from "./globe-map";
 
 // ==== Settings ====
 const GLOBE = {
   size: 0.42, // radius, as a share of the hero's height
   x: 0.755, y: 0.535, // where its centre sits in the hero, 0 to 1
-  lon: -93, lat: 40, // the place that faces the visitor
+  lon: 18, lat: 6, // the place that faces the visitor: the middle of Africa
   sway: 13, // how many degrees it turns to each side
 };
 const MOUSE = 1; // how much everything leans toward the pointer: 0 is not at all
-const SPEED = 1; // 0.5 is half as fast
+const SPEED = 0.8; // 0.5 is half as fast
+const STREAKS = 5; // how many faint streaks drift in toward the globe. 0 turns them off
+const AFRICA = 0.5; // the share of signals that land in Africa, 0 to 1. The rest land anywhere else in view
+const PULSES = 0.043; // the share of the network's lines that carry a running light, 0 to 1
 const VIOLET = [0.725, 0.663, 1], LIME = [0.851, 0.976, 0.616], PALE = [0.9, 0.9, 1];
 
 // Seconds: a signal flies from the model to a person, the globe lights up around them, and it flies back and spreads
@@ -46,7 +49,6 @@ type Job = { from: number; person: number; start: number };
 
 const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 const ease = (t: number) => t * t * (3 - 2 * t);
-const bit = (hex: string, i: number) => (parseInt(hex[i >> 2], 16) >> (3 - (i & 3))) & 1;
 
 /** A globe of reviewers and the model they teach. Decorative, so it is hidden from screen readers. */
 export default function HeroGlobe() {
@@ -77,7 +79,7 @@ export default function HeroGlobe() {
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     attribute("corner", 2, 0, 2, 0);
-    const shapes = new Float32Array(9000 * SIZE);
+    const shapes = new Float32Array(16000 * SIZE);
     let count = 0;
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, shapes.byteLength, gl.DYNAMIC_DRAW);
@@ -94,31 +96,25 @@ export default function HeroGlobe() {
     };
     const dot = (x: number, y: number, r: number, c: number[], a: number, glow = 0) => line(x, y, x, y, r, c, a, a, glow);
 
-    // ---- the globe: a point for every patch of land, joined to its neighbours
-    const land: number[][] = [], people: number[] = [];
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < POINTS; i++) {
-      if (!bit(LAND, i)) continue;
-      const y = 1 - (2 * (i + 0.5)) / POINTS, r = Math.sqrt(1 - y * y), lon = i * golden;
-      if (bit(HOME, i)) people.push(land.length);
-      land.push([r * Math.sin(lon), y, r * Math.cos(lon)]);
+    // ---- the globe: an even grid of points over the land, each joined to its neighbours, so every continent is a mesh of matching triangles
+    const land: number[][] = [], africa: number[] = [], elsewhere: number[] = [];
+    const bytes = Uint8Array.from(atob(LAND), (c) => c.charCodeAt(0));
+    for (let i = 0; i < bytes.length; i += 3) {
+      const n = (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2]; // how it is packed: see globe-map.ts
+      const lat = (((n >> 12) & 2047) / 2048 - 0.5) * Math.PI, lon = ((n & 4095) / 4096 - 0.5) * 2 * Math.PI;
+      (n >> 23 ? africa : elsewhere).push(land.length);
+      land.push([Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)]);
     }
     const glow = new Float32Array(land.length); // how lit up each point is
-    // Close points are joined. Where two of those lines would cross, only the shorter one is kept, so land is an even mesh of triangles.
-    const gap = (a: number, b: number) => (land[a][0] - land[b][0]) ** 2 + (land[a][1] - land[b][1]) ** 2 + (land[a][2] - land[b][2]) ** 2; // squared, which is quicker to compare
-    const near: number[][] = land.map((_, a) => land.map((_, b) => b).filter((b) => b !== a && gap(a, b) < 0.108 ** 2));
     const joined: number[][] = [];
-    near.forEach((list, a) => list.forEach((b) => {
-      if (b < a) return;
-      const [ax, ay, az] = land[a], [bx, by, bz] = land[b];
-      const side = (i: number) => (ay * bz - az * by) * land[i][0] + (az * bx - ax * bz) * land[i][1] + (ax * by - ay * bx) * land[i][2];
-      const both = list.filter((i) => near[b].includes(i)), d = gap(a, b);
-      if (!both.some((i) => side(i) > 0 && both.some((j) => side(j) < 0 && gap(i, j) < d))) joined.push([a, b]);
-    }));
+    for (let a = 0; a < land.length; a++) for (let b = a + 1; b < land.length; b++) {
+      const x = land[a][0] - land[b][0], y = land[a][1] - land[b][1], z = land[a][2] - land[b][2];
+      if (x * x + y * y + z * z < JOIN * JOIN) joined.push([a, b]);
+    }
     const rings: number[][][] = [];
     for (let k = 0; k < 12; k++) rings.push(Array.from({ length: 37 }, (_, i) => { const a = ((i * 5 - 90) * Math.PI) / 180, l = (k * Math.PI) / 6; return [Math.cos(a) * Math.sin(l), Math.sin(a), Math.cos(a) * Math.cos(l)]; }));
     for (const deg of [-60, -30, 0, 30, 60]) rings.push(Array.from({ length: 73 }, (_, i) => { const a = (deg * Math.PI) / 180, l = (i * Math.PI) / 36; return [Math.cos(a) * Math.sin(l), Math.sin(a), Math.cos(a) * Math.cos(l)]; }));
-    const streaks = Array.from({ length: 46 }, () => ({ angle: Math.random() * 2 * Math.PI, rate: 0.05 + Math.random() * 0.07, phase: Math.random(), depth: Math.random() }));
+    const streaks = Array.from({ length: STREAKS }, (_, i) => ({ angle: ((i + Math.random()) / STREAKS) * 2 * Math.PI, rate: 0.05 + Math.random() * 0.07, phase: Math.random(), depth: Math.random() }));
 
     // ---- the model: layers of nodes, each one joined to the nearest few in the next layer
     const COLS = 13, ROWS = 9;
@@ -136,9 +132,11 @@ export default function HeroGlobe() {
       count = 0;
       const t = clock;
       const R = narrow ? Math.min(width * 0.36, 190) : Math.min(height * GLOBE.size, width * 0.24);
+      const scale = clamp(R / 280, 0.5, 1); // dots and lights shrink with a smaller globe, so they don't run together
       const cx = narrow ? width * 0.5 : width * GLOBE.x, cy = narrow ? height - R * 0.64 : height * GLOBE.y;
+      // on narrow screens the globe's lower edge is cropped, so it tips up to keep the whole of Africa in view
       const yaw = ((-GLOBE.lon + Math.sin(t * 0.11) * GLOBE.sway + lean.x * 12) * Math.PI) / 180;
-      const pitch = ((GLOBE.lat + Math.sin(t * 0.07) * 3 - lean.y * 7) * Math.PI) / 180;
+      const pitch = ((GLOBE.lat - (narrow ? 16 : 0) + Math.sin(t * 0.07) * 3 - lean.y * 7) * Math.PI) / 180;
       const sy = Math.sin(yaw), cyw = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch);
       const gx = cx + lean.x * 10, gy = cy + lean.y * 7;
       const place = (v: number[], out: P, grow = 1) => {
@@ -168,7 +166,7 @@ export default function HeroGlobe() {
           if (r + k < 0 || r + k >= ROWS) continue;
           const j = (c + 1) * ROWS + r + k, q = nodes[j], w = weights[i * 3 + k + 1], far = q.show!;
           // now and then a signal runs along a connection toward the globe
-          const run = (t * 0.16 * (0.6 + w) + w * 7.3 + i * 0.137) % 1, on = w > 0.86 && run < 0.32 ? run / 0.32 : -1;
+          const run = (t * 0.16 * (0.6 + w) + w * 7.3 + i * 0.137) % 1, on = w > 1 - 0.75 * PULSES && run < 0.32 ? run / 0.32 : -1;
           line(p.x, p.y, q.x, q.y, 0.5, VIOLET, near * (0.08 + 0.27 * w), far * (0.08 + 0.27 * w));
           const both = Math.min(lit, learned[j]);
           if (both > 0.02) line(p.x, p.y, q.x, q.y, 0.55 + both * 0.35, LIME, both * 0.75 * near, both * 0.75 * far);
@@ -193,17 +191,18 @@ export default function HeroGlobe() {
         const p = spots[a], q = spots[b], z = Math.min(p.z, q.z);
         line(p.x, p.y, q.x, q.y, 0.5, VIOLET, z > 0 ? 0.14 + 0.34 * z : 0.05);
         const both = Math.min(glow[a], glow[b]);
-        if (both > 0.02 && z > 0) line(p.x, p.y, q.x, q.y, 0.6 + both * 0.6, LIME, both);
+        if (both > 0.02 && z > 0) line(p.x, p.y, q.x, q.y, (0.6 + both * 0.5) * mix(0.5, 1, scale), LIME, both);
       }
       spots.forEach((p, i) => {
-        dot(p.x, p.y, p.z > 0 ? 1 + 0.75 * p.z : 0.8, VIOLET, p.z > 0 ? 0.4 + 0.6 * p.z : 0.1);
-        if (glow[i] > 0.02 && p.z > 0) { dot(p.x, p.y, 1.5 + glow[i] * 1.4, LIME, glow[i]); dot(p.x, p.y, 13, LIME, glow[i] * 0.5, 1); }
+        dot(p.x, p.y, (p.z > 0 ? 1 + 0.75 * p.z : 0.8) * mix(0.55, 1, scale), VIOLET, p.z > 0 ? 0.4 + 0.6 * p.z : 0.1);
+        if (glow[i] > 0.02 && p.z > 0) { dot(p.x, p.y, (1.5 + glow[i] * 1.2) * scale, LIME, glow[i]); dot(p.x, p.y, 12 * scale, LIME, glow[i] * 0.26, 1); }
       });
       // people at work: a soft lime light that comes and goes
-      people.forEach((i, n) => {
-        const on = Math.pow(0.5 + 0.5 * Math.sin(t * (0.5 + (n % 7) * 0.09) + n * 2.4), 10);
-        if (spots[i].z > 0) { dot(spots[i].x, spots[i].y, 1.9, LIME, on * 0.9); dot(spots[i].x, spots[i].y, 9, LIME, on * 0.4, 1); }
-      });
+      for (let i = 0; i < land.length; i += 3) { // one in three, so the lights don't break up the pattern
+        const n = i / 3;
+        const on = Math.pow(0.5 + 0.5 * Math.sin(t * (0.5 + (n % 7) * 0.09) + n * 2.4), 10) * clamp(spots[i].z * 1.8 - 0.3); // fainter toward the edge, where points bunch up
+        if (spots[i].z > 0) { dot(spots[i].x, spots[i].y, 1.9 * mix(0.4, 1, scale), LIME, on * 0.9); dot(spots[i].x, spots[i].y, 9 * scale, LIME, on * 0.4, 1); }
+      }
       // raw data drifting in from every side
       for (const s of streaks) {
         const run = (t * s.rate + s.phase) % 1, far = R * (1.62 - 0.52 * run), size = R * (0.05 + 0.07 * s.depth);
@@ -218,7 +217,9 @@ export default function HeroGlobe() {
         let age = t - job.start;
         if (age >= ROUND) {
           // pick somebody facing us, away from the other two, and a node just past the headline
-          const free = people.filter((i) => spots[i].z > 0.45 && jobs.every((o) => o === job || o.person < 0 || Math.hypot(spots[i].x - spots[o.person].x, spots[i].y - spots[o.person].y) > R * 0.42));
+          const open = (list: number[], z: number) => list.filter((i) => spots[i].z > z && spots[i].y < height - 12 && jobs.every((o) => o === job || o.person < 0 || Math.hypot(spots[i].x - spots[o.person].x, spots[i].y - spots[o.person].y) > R * 0.42));
+          const near = open(africa, 0.45), far = open(elsewhere, 0.3);
+          const free = !far.length || (near.length && Math.random() < AFRICA) ? near : far;
           const nodesNear = nodes.map((_, i) => i).filter((i) => {
             const p = nodes[i];
             return narrow ? p.y > height * 0.45 && p.y < height * 0.66 && p.x > 20 && p.x < width - 20
@@ -251,8 +252,8 @@ export default function HeroGlobe() {
           const flash = Math.exp(-landed * 3.2), stay = 1 - clamp(returned / 0.4);
           dot(q.x, q.y, 2.6 + flash * 2.6, LIME, stay);
           dot(q.x, q.y, 1.6 + flash * 1.6, PALE, stay * (0.4 + 0.6 * flash));
-          dot(q.x, q.y, 30 + flash * 62, LIME, stay * (0.5 + 0.4 * flash), 1);
-          dot(q.x, q.y, 16 + flash * 26, PALE, stay * flash, 1);
+          dot(q.x, q.y, (30 + flash * 62) * scale, LIME, stay * (0.5 + 0.4 * flash), 1);
+          dot(q.x, q.y, (16 + flash * 26) * scale, PALE, stay * flash, 1);
           // and spreads to the people around, along the lines that join them
           const [x, y, z] = land[job.person];
           land.forEach((v, i) => {
